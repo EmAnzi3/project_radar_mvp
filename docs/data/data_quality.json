@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-22T13:57:30.842998+00:00",
+  "generated_at_utc": "2026-12-22T14:32:18.046857+00:00",
   "raw_rows": 559353,
   "total_records": 521927,
-  "with_contractor": 132758,
+  "with_contractor": 132767,
   "contractor_coverage_pct": 25.44,
   "duplicate_cups_count": 15861,
   "duplicate_cups_top": [
@@ -438,8 +438,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 7439,
-      "contractor_coverage_pct": 18.29
+      "with_contractor": 7441,
+      "contractor_coverage_pct": 18.3
     },
     {
       "branch": "Napoli",
@@ -452,8 +452,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 6857,
-      "contractor_coverage_pct": 18.08
+      "with_contractor": 6858,
+      "contractor_coverage_pct": 18.09
     },
     {
       "branch": "Bari",
@@ -480,8 +480,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 8081,
-      "contractor_coverage_pct": 23.95
+      "with_contractor": 8082,
+      "contractor_coverage_pct": 23.96
     },
     {
       "branch": "Cosenza",
@@ -676,8 +676,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2562,
-      "contractor_coverage_pct": 28.41
+      "with_contractor": 2563,
+      "contractor_coverage_pct": 28.42
     },
     {
       "branch": "Verona",
@@ -746,8 +746,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2630,
-      "contractor_coverage_pct": 36.19
+      "with_contractor": 2632,
+      "contractor_coverage_pct": 36.22
     },
     {
       "branch": "Roma Aurelia",
@@ -858,8 +858,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1438,
-      "contractor_coverage_pct": 25.14
+      "with_contractor": 1439,
+      "contractor_coverage_pct": 25.16
     },
     {
       "branch": "Venezia",
@@ -914,8 +914,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 926,
-      "contractor_coverage_pct": 31.08
+      "with_contractor": 927,
+      "contractor_coverage_pct": 31.12
     },
     {
       "branch": "Lecco",
@@ -934,39 +934,39 @@
   ],
   "shards": [
     {
+      "file": "Bari_part_001.json",
+      "branch": "Bari_part_001",
+      "records": 31688,
+      "mb": 44.97,
+      "status": "ok"
+    },
+    {
       "file": "Catania_part_001.json",
       "branch": "Catania_part_001",
-      "records": 32055,
-      "mb": 45.13,
-      "status": "warning"
+      "records": 31929,
+      "mb": 44.97,
+      "status": "ok"
     },
     {
       "file": "Napoli_part_001.json",
       "branch": "Napoli_part_001",
-      "records": 31864,
-      "mb": 45.07,
-      "status": "warning"
-    },
-    {
-      "file": "Bari_part_001.json",
-      "branch": "Bari_part_001",
-      "records": 31737,
-      "mb": 45.04,
-      "status": "warning"
+      "records": 31780,
+      "mb": 44.97,
+      "status": "ok"
     },
     {
       "file": "Rimini_part_001.json",
       "branch": "Rimini_part_001",
-      "records": 33249,
-      "mb": 45.03,
-      "status": "warning"
+      "records": 33197,
+      "mb": 44.97,
+      "status": "ok"
     },
     {
       "file": "Roma_Nomentana_part_001.json",
       "branch": "Roma_Nomentana_part_001",
-      "records": 31661,
-      "mb": 45.03,
-      "status": "warning"
+      "records": 31614,
+      "mb": 44.97,
+      "status": "ok"
     },
     {
       "file": "Cosenza.json",
@@ -992,8 +992,8 @@
     {
       "file": "Roma_Nomentana_part_002.json",
       "branch": "Roma_Nomentana_part_002",
-      "records": 21552,
-      "mb": 27.11,
+      "records": 21599,
+      "mb": 27.17,
       "status": "ok"
     },
     {
@@ -1034,8 +1034,8 @@
     {
       "file": "Catania_part_002.json",
       "branch": "Catania_part_002",
-      "records": 14843,
-      "mb": 18.76,
+      "records": 14969,
+      "mb": 18.92,
       "status": "ok"
     },
     {
@@ -1181,8 +1181,8 @@
     {
       "file": "Napoli_part_002.json",
       "branch": "Napoli_part_002",
-      "records": 6054,
-      "mb": 7.79,
+      "records": 6138,
+      "mb": 7.89,
       "status": "ok"
     },
     {
@@ -1209,8 +1209,8 @@
     {
       "file": "Bari_part_002.json",
       "branch": "Bari_part_002",
-      "records": 4361,
-      "mb": 5.4,
+      "records": 4410,
+      "mb": 5.47,
       "status": "ok"
     },
     {
@@ -1237,8 +1237,8 @@
     {
       "file": "Rimini_part_002.json",
       "branch": "Rimini_part_002",
-      "records": 488,
-      "mb": 0.64,
+      "records": 540,
+      "mb": 0.7,
       "status": "ok"
     }
   ],

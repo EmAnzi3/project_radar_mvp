@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-22T13:57:22.217805+00:00",
+  "generated_at_utc": "2026-12-22T14:32:09.352600+00:00",
   "total_records": 521927,
   "total_branches": 39,
-  "total_with_contractor": 145336,
-  "total_without_contractor": 376591,
+  "total_with_contractor": 145345,
+  "total_without_contractor": 376582,
   "national_coverage_pct": 27.8,
   "total_value_eur": 9350125725520.0,
   "avg_project_value_eur": 17914623.55,
@@ -12,8 +12,8 @@
       "branch": "Roma Nomentana",
       "slug": "Roma_Nomentana",
       "count": 53213,
-      "with_contractor": 10962,
-      "without_contractor": 42251,
+      "with_contractor": 10964,
+      "without_contractor": 42249,
       "coverage_pct": 20.6,
       "total_value_eur": 813386299610.0,
       "avg_value_eur": 15285480.98
@@ -32,8 +32,8 @@
       "branch": "Napoli",
       "slug": "Napoli",
       "count": 37918,
-      "with_contractor": 6857,
-      "without_contractor": 31061,
+      "with_contractor": 6858,
+      "without_contractor": 31060,
       "coverage_pct": 18.1,
       "total_value_eur": 809132569830.0,
       "avg_value_eur": 21339009.7
@@ -52,8 +52,8 @@
       "branch": "Rimini",
       "slug": "Rimini",
       "count": 33737,
-      "with_contractor": 8081,
-      "without_contractor": 25656,
+      "with_contractor": 8082,
+      "without_contractor": 25655,
       "coverage_pct": 24.0,
       "total_value_eur": 435422375730.0,
       "avg_value_eur": 12906375.07
@@ -144,8 +144,8 @@
       "branch": "Roma Nomentana",
       "slug": "Roma_Nomentana",
       "count": 53213,
-      "with_contractor": 10962,
-      "without_contractor": 42251,
+      "with_contractor": 10964,
+      "without_contractor": 42249,
       "coverage_pct": 20.6,
       "total_value_eur": 813386299610.0,
       "avg_value_eur": 15285480.98
@@ -154,8 +154,8 @@
       "branch": "Napoli",
       "slug": "Napoli",
       "count": 37918,
-      "with_contractor": 6857,
-      "without_contractor": 31061,
+      "with_contractor": 6858,
+      "without_contractor": 31060,
       "coverage_pct": 18.1,
       "total_value_eur": 809132569830.0,
       "avg_value_eur": 21339009.7
@@ -184,8 +184,8 @@
       "branch": "Rimini",
       "slug": "Rimini",
       "count": 33737,
-      "with_contractor": 8081,
-      "without_contractor": 25656,
+      "with_contractor": 8082,
+      "without_contractor": 25655,
       "coverage_pct": 24.0,
       "total_value_eur": 435422375730.0,
       "avg_value_eur": 12906375.07
@@ -286,8 +286,8 @@
       "branch": "Treviso",
       "slug": "Treviso",
       "count": 7267,
-      "with_contractor": 2630,
-      "without_contractor": 4637,
+      "with_contractor": 2632,
+      "without_contractor": 4635,
       "coverage_pct": 36.2,
       "total_value_eur": 97809059180.0,
       "avg_value_eur": 13459344.87
@@ -377,8 +377,8 @@
     {
       "area": "Nord-Ovest",
       "count": 107448,
-      "with_contractor": 34223,
-      "without_contractor": 73225,
+      "with_contractor": 34224,
+      "without_contractor": 73224,
       "total_value_eur": 2056260235940.0,
       "coverage_pct": 31.9,
       "avg_value_eur": 19137259.29
@@ -386,8 +386,8 @@
     {
       "area": "Nord-Est",
       "count": 62472,
-      "with_contractor": 19617,
-      "without_contractor": 42855,
+      "with_contractor": 19620,
+      "without_contractor": 42852,
       "total_value_eur": 920500307100.0,
       "coverage_pct": 31.4,
       "avg_value_eur": 14734606.02
@@ -395,8 +395,8 @@
     {
       "area": "Centro",
       "count": 118768,
-      "with_contractor": 31690,
-      "without_contractor": 87078,
+      "with_contractor": 31692,
+      "without_contractor": 87076,
       "total_value_eur": 1634883557980.0,
       "coverage_pct": 26.7,
       "avg_value_eur": 13765353.95
@@ -404,8 +404,8 @@
     {
       "area": "Sud",
       "count": 269122,
-      "with_contractor": 59756,
-      "without_contractor": 209366,
+      "with_contractor": 59759,
+      "without_contractor": 209363,
       "total_value_eur": 4711726273290.0,
       "coverage_pct": 22.2,
       "avg_value_eur": 17507770.73
