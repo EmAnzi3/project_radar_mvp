@@ -4,6 +4,8 @@ Formato consigliato: voci brevi, orientate a cosa cambia per il progetto.
 
 ## Unreleased
 
+- 2026-12-22 — OpenCUP: download diretto con timeout espliciti e fallback di rete; recupero via release multipart da 1 GiB con SHA-256 e dimensione verificati, selezione esplicita e regressioni offline. Nessun cambio a filtri o viste.
+
 - 2026-10-15 — Serra: guardia incrementale ancorata alla scheda pubblicata alla base della PR; regressione sulla rigenerazione esatta e idempotente dei 51 progetti.
 
 - 2026-10-15 — Serra: terzo lotto 24/24 acquisito e analizzato in modo mirato, totale 56 riferimenti / 54 PDF distinti, 223 residui e quarto lotto di 24 pronto. Parere ARPAB 09/10 condizione 4, laboratorio I.R.S.A.Q e programma relativo di 18 mesi documentati senza nuovi contratti EPC/BoP. Corrette identità cache, alias e coda duplicati; materiali operativi fuori dal sito pubblico.

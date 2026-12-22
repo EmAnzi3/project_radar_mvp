@@ -99,3 +99,13 @@ git status
 git diff --check
 ```
 <!-- MAINTENANCE-STANDARD:END -->
+
+## Recupero OpenCUP quando il runner non raggiunge il portale
+
+Il download diretto rimane la modalità ordinaria. In caso di timeout TCP persistente, scaricare dal portale ufficiale l'archivio pubblico OpendataComplessivo.zip aggiornato e, da un clone aggiornato di master con GitHub CLI autenticato, eseguire:
+
+```powershell
+python scripts/opencup_transfer.py "$HOME\Downloads\OpendataComplessivo.zip" --run
+```
+
+Lo script divide lo ZIP in asset da 1 GiB, pubblica una release separata (non latest) con manifest SHA-256, e avvia Build OpenCUP Radar con l'override del manifest. Senza --run pubblica solo la release. Il runner ricompone e verifica dimensione, SHA-256 e struttura ZIP prima del parsing. Non seleziona automaticamente release storiche; non viene dichiarata una data di aggiornamento del dataset a partire dalla sola data della release. Sono necessari spazio disco temporaneo e permessi release/Actions; il repository è pubblico, caricare esclusivamente il dataset pubblico ufficiale. Le guardie di pubblicazione esistenti restano attive.
