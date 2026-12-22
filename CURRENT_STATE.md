@@ -1,4 +1,8 @@
 # Current State
+
+### OpenCUP — recupero download 2026-12-22
+
+Timeout TCP ricorrente dal runner GitHub, anche nell'esecuzione 51020330769. Download diretto con curl e retry IPv4/default; percorso esplicito via release multipart per l'archivio ufficiale scaricato dall'operatore, manifest SHA-256 e dimensione verificati prima del parsing. Nessun fallback storico automatico, nessun cambio al dataset Wind o alle guardie di pubblicazione. Verifica end-to-end da eseguire con un archivio reale.
 ### Serra Giannina — terzo lotto completato 2026-10-15
 
 PR14 aggiornata, ancora senza merge/pubblicazione. Terzo lotto: **24/24 riferimenti acquisiti, 24 nuovi PDF distinti analizzati in modo mirato**, zero errori. Totale **56 riferimenti / 54 contenuti distinti**, su 279 censiti; residuo **223**, quarto lotto di 24 preparato. I tre allegati della procedura 15213 sono acquisiti; ARPAB 09/10 condizione 4: i/ii/iii parzialmente idonei e iv idoneo, giudizio finale MASE da acquisire. Nuovo contatto laboratorio I.R.S.A.Q con P.IVA/recapiti; sfalci, aree logistiche e programma generale relativo di 18 mesi documentati, nessun nuovo EPC/BoP o COD certo.

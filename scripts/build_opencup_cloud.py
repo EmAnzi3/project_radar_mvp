@@ -4,13 +4,13 @@ import os
 import re
 import sys
 import zipfile
-import urllib.request
 from dataclasses import dataclass, asdict
 from html import escape
 from pathlib import Path
 from typing import Optional
 
 from operational_view import write_operational_outputs
+from opencup_transfer import download_opencup
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -522,28 +522,7 @@ def download_zip() -> Path:
     if not OPENCUP_URL:
         raise RuntimeError("OPENCUP_URL non impostato. Passalo dal workflow GitHub Actions.")
 
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
-    zip_path = TMP_DIR / "opencup.zip"
-
-    print(f"[Download] Scarico OpenCUP da: {OPENCUP_URL}")
-    import time
-
-    last_error = None
-
-    for attempt in range(3):
-        try:
-            print(f"[Download] tentativo {attempt + 1}/3")
-            urllib.request.urlretrieve(OPENCUP_URL, zip_path)
-            last_error = None
-            break
-        except Exception as e:
-            last_error = e
-            print(f"[Download] errore: {e}")
-            time.sleep(15)
-
-    if last_error:
-        raise last_error
-
+    zip_path = download_opencup(OPENCUP_URL, TMP_DIR / "opencup.zip")
     print(f"[Download] Salvato: {zip_path} ({zip_path.stat().st_size / 1024 / 1024:.1f} MB)")
     return zip_path
 
