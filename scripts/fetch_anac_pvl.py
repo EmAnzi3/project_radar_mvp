@@ -12,6 +12,7 @@ import csv
 import gzip
 import http.client
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -32,7 +33,10 @@ OVERLAP_DAYS = 14  # gli avvisi possono comparire con data retroattiva
 FIELDS = [
     "kind", "published", "notice_id", "cig", "nature", "amount_eur", "deadline",
     "contractors", "contractor_tax_codes", "buyer", "buyer_tax_code", "description",
+    "municipality", "province", "categories", "cup", "framework",
 ]
+
+CUP_RE = re.compile(r"\b[A-Z]\d{2}[A-Z]\d{11}\b")
 
 
 def clean(value):
@@ -91,6 +95,16 @@ def flatten(notice, kind):
             "buyer": clean(buyer.get("denominazione_amministrazione")),
             "buyer_tax_code": clean(buyer.get("codice_fiscale")),
             "description": clean(item.get("descrizione"))[:200],
+            "municipality": clean(item.get("luogo_istat")),
+            "province": clean(item.get("luogo_nuts")),
+            # La prima categoria e' la prevalente.
+            "categories": " | ".join(dict.fromkeys(
+                clean(c.get("codice")) for c in as_list(item.get("categorie")) if clean(c.get("codice"))
+            )),
+            # Il CUP non ha un campo dedicato: alcune stazioni appaltanti lo scrivono nell'oggetto.
+            "cup": " | ".join(dict.fromkeys(CUP_RE.findall(str(item.get("descrizione") or "").upper()))),
+            # Accordo quadro: l'importo e' un massimale, non un lavoro gia' definito.
+            "framework": "1" if clean(item.get("accordo_quadro")).lower().startswith("accordo quadro") else "",
         }
 
 

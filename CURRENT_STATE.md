@@ -1,5 +1,16 @@
 # Current State
 
+### Lavori aggiudicati 2026-12-24
+
+`scripts/build_awards_dataset.py` crea `docs/data/awards.json` dopo i file per filiale, nei workflow "Refresh ANAC only" e OpenCUP. Pagina `docs/awards.html`, logica in `docs/awards.js`.
+
+- **Prima della pubblicazione** sostituire `pvl.csv.gz` nella release con la raccolta rifatta dal 2026-01-01: quella precedente non ha il comune e lo script, in quel caso, lascia la pagina com'era.
+- Fonte: Pubblicità legale ANAC, solo lavori, ultimo esito per CIG. Subappaltatori collegati tramite CIG.
+- Comuni: elenco ISTAT in `config/istat_municipalities.csv` (da comuni-json su dati ISTAT). La filiale è quella che il radar usa per lo stesso comune. Gli omonimi si assegnano solo con un riscontro, altrimenti "DA VERIFICARE" (66 lavori). Roma, Milano e i comuni con più filiali possibili compaiono in ciascuna.
+- Categorie SOA: ANAC le pubblica da luglio 2026. Dove mancano, il tipo di lavoro è stimato dall'oggetto. Misura su 17.347 lavori con SOA nota, per "mezzi pesanti": precisione 84%, richiamo 68%. Sui singoli gruppi è meno affidabile, soprattutto movimento terra e bonifiche.
+- Importi: se il file mensile ANAC riporta meno della metà dell'avviso vale il file mensile (206 casi, quasi tutti accordi quadro con più imprese). Affidamenti diretti oltre 5,5 milioni: "Da verificare".
+- `awards.json` ha una voce per riga, dalla più vecchia, per pesare poco sullo storico Git.
+
 ### Subappaltatori 2026-12-24
 
 `scripts/apply_subcontractors_to_master.py` aggiunge `subcontractors` ai progetti subito prima della creazione dei file per filiale. Il riquadro e le etichette delle categorie sono in `docs/subcontractors.js`.

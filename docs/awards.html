@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Project Radar MVP - Lavori aggiudicati</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { --ink: #1f2933; --muted: #52606d; --line: #d7dde5; --teal: #0f766e; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f6f7f9; color: var(--ink); }
+    header { background: #111827; color: #fff; padding: 24px 30px; }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; color: #d1d5db; font-size: 14px; max-width: 90ch; line-height: 1.45; }
+    main { padding: 20px 30px 40px; }
+    .filters { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .filters .wide { grid-column: span 2; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    select, input { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 9px; font-size: 14px; background: #fff; color: var(--ink); }
+    button { border: 0; background: var(--teal); color: #fff; border-radius: 9px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    button.export { background: #c2410c; }
+    button.plain { background: #475569; }
+    :focus-visible { outline: 3px solid #14b8a6; outline-offset: 2px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .bar .count { font-size: 15px; margin-right: auto; }
+    .table-wrap { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: clip; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th { background: #111827; color: #fff; text-align: left; font-size: 12px; padding: 0; position: sticky; top: 55px; z-index: 5; }
+    th button { background: none; width: 100%; text-align: left; padding: 9px 8px; border-radius: 0; font-size: 12px; }
+    th span { display: block; padding: 9px 8px; }
+    th[aria-sort="ascending"] button::after { content: " \25B2"; font-size: 9px; }
+    th[aria-sort="descending"] button::after { content: " \25BC"; font-size: 9px; }
+    td { padding: 9px 8px; font-size: 12.5px; line-height: 1.35; vertical-align: top; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #eef6f5; }
+    .name { font-weight: 700; }
+    .sub { color: var(--muted); font-size: 11.5px; }
+    .company + .company { margin-top: 6px; }
+    .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; margin: 4px 4px 0 0; background: #e5e7eb; color: #374151; }
+    .chip.heavy { background: #ffedd5; color: #9a3412; }
+    .chip.guess { font-weight: 400; font-style: italic; }
+    .chip.framework { background: #e0e7ff; color: #3730a3; }
+    a { color: var(--teal); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    details { margin-top: 6px; font-size: 11.5px; }
+    summary { cursor: pointer; font-weight: 700; color: #334155; }
+    .message { padding: 34px; text-align: center; color: var(--muted); }
+    .more { text-align: center; margin-top: 14px; }
+    .note { color: var(--muted); font-size: 12.5px; line-height: 1.5; max-width: 100ch; margin-top: 18px; }
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, .96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    padding: 10px clamp(16px, 3vw, 32px);
+    display: flex;
+    justify-content: center;
+  }
+
+  .site-nav-inner {
+    width: min(1220px, 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .site-nav-title {
+    color: #fff;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .site-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .site-nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 750;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+
+  .site-nav a:hover {
+    background: rgba(20,184,166,.22);
+    color: #fff;
+  }
+
+  @media (max-width: 640px) {
+    .site-nav-inner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .site-nav-links {
+      justify-content: flex-start;
+    }
+  }
+
+
+
+    .site-nav a[aria-current] { background: var(--teal); color: #fff; }
+    @media (max-width: 860px) {
+      main { padding: 14px; }
+      header { padding: 18px 14px; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .table-wrap { background: none; border: 0; }
+      table, tbody, tr, td { display: block; }
+      thead { display: none; }
+      tbody tr, tbody tr:nth-child(even) { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+      td { border: 0; padding: 4px 0; font-size: 14px; }
+      .sub, details { font-size: 13px; }
+      td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 12px; }
+      td.message { padding: 24px 0; }
+    }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <div class="site-nav-title">Project Radar MVP</div>
+    <div class="site-nav-links">
+      <a href="index.html">Home</a>
+      <a href="search.html">Ricerca</a>
+      <a href="awards.html" aria-current="page">Lavori aggiudicati</a>
+      <a href="branches.html">Filiali</a>
+      <a href="updates.html">Aggiornamenti</a>
+      <a href="data_quality.html">Qualità dati</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <h1>Lavori aggiudicati</h1>
+  <p id="intro">Chi ha vinto i lavori pubblici da 100.000 € in su, dal più recente.</p>
+</header>
+
+<main>
+  <section class="filters" aria-label="Filtri">
+    <div><label for="branch">Filiale</label><select id="branch"><option value="">Tutte</option></select></div>
+    <div><label for="province">Provincia</label><select id="province"><option value="">Tutte</option></select></div>
+    <div><label for="category">Tipo di lavoro</label><select id="category"></select></div>
+    <div><label for="period">Periodo</label><select id="period">
+      <option value="">Tutto</option><option value="7">Ultimi 7 giorni</option><option value="30">Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option>
+    </select></div>
+    <div><label for="min">Importo minimo €</label><input id="min" type="number" min="0" step="100000" placeholder="es. 500000"></div>
+    <div><label for="max">Importo massimo €</label><input id="max" type="number" min="0" step="100000" placeholder="es. 5000000"></div>
+    <div><label for="link">Progetto nel radar</label><select id="link">
+      <option value="">Tutti</option><option value="outside">Senza progetto nel radar</option><option value="inside">Con progetto nel radar</option>
+    </select></div>
+    <div><label for="subs">Subappalti</label><select id="subs"><option value="">Tutti</option><option value="yes">Con subappaltatori noti</option></select></div>
+    <div><label for="framework">Accordi quadro</label><select id="framework">
+      <option value="">Tutti</option><option value="no">Escludi</option><option value="yes">Solo accordi quadro</option>
+    </select></div>
+    <div class="wide"><label for="q">Testo libero</label><input id="q" type="search" placeholder="impresa, P.IVA, committente, comune, CIG, CUP"></div>
+  </section>
+
+  <div class="bar">
+    <div class="count" id="count" role="status"></div>
+    <button class="plain" id="reset" type="button">Azzera filtri</button>
+    <button class="export" id="export" type="button">Scarica CSV</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <colgroup><col style="width:8%"><col style="width:23%"><col style="width:29%"><col style="width:10%"><col style="width:12%"><col style="width:13%"><col style="width:5%"></colgroup>
+      <thead><tr>
+        <th data-key="date"><button type="button">Esito</button></th>
+        <th data-key="company"><button type="button">Impresa aggiudicataria</button></th>
+        <th><span>Lavoro</span></th>
+        <th data-key="amount"><button type="button">Importo</button></th>
+        <th data-key="place"><button type="button">Luogo e filiale</button></th>
+        <th data-key="buyer"><button type="button">Committente</button></th>
+        <th><span>Fonte</span></th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="7" class="message">Caricamento dei lavori aggiudicati…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="more"><button id="more" type="button" hidden>Mostra altri</button></div>
+
+  <p class="note">Fonte: ANAC, Pubblicità a valore legale (esiti e affidamenti diretti). La data è quella di pubblicazione dell'esito.
+    Negli accordi quadro l'importo è un massimale: i lavori veri e propri partono con i singoli contratti attuativi.
+    ANAC indica la categoria SOA solo da luglio 2026 e non sempre: dove manca, il tipo di lavoro è stimato dall'oggetto e può essere impreciso.
+    Roma e Milano sono servite da più filiali: i loro lavori compaiono in ciascuna.
+    I subappaltatori arrivano dai file mensili ANAC, di solito alcuni mesi dopo l'esito.</p>
+</main>
+
+<script src="awards.js"></script>
+<script>
+(function () {
+  "use strict";
+  const PAGE = 100;
+  const $ = id => document.getElementById(id);
+  const KEYS = ["branch", "province", "category", "period", "min", "max", "link", "subs", "framework", "q"];
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const euro = n => n.toLocaleString("it-IT") + " €";
+  const day = d => d.split("-").reverse().join("/");
+  const branchName = b => b === "DA VERIFICARE" ? "Da verificare" : b.replace("SALERNO", "Salerno").replaceAll(" | ", " o ");
+  let awards = [], shown = [], visible = PAGE, lastDate = "";
+  let order = { key: "date", dir: "desc" };
+
+  function fillCategories() {
+    const count = {};
+    awards.forEach(a => a.categories.forEach(c => { count[c] = (count[c] || 0) + 1; }));
+    const groups = Object.entries(Awards.GROUPS).map(([k, g]) => `<option value="${k}">${esc(g[0])}</option>`).join("");
+    const codes = Object.keys(Awards.SOA).filter(c => count[c]).map(c => `<option value="${c}">${c} – ${esc(Awards.SOA[c])}</option>`).join("");
+    $("category").innerHTML = `<option value="">Tutti</option><option value="heavy">Lavori da mezzi pesanti</option>
+      <optgroup label="Per gruppo">${groups}</optgroup><optgroup label="Per categoria SOA">${codes}</optgroup><option value="none">Categoria non indicata</option>`;
+  }
+
+  function fillProvinces() {
+    const current = $("province").value, branch = $("branch").value;
+    const list = [...new Set(awards.filter(a => a.province && (!branch || a.branch === branch)).map(a => a.province))].sort();
+    $("province").innerHTML = '<option value="">Tutte</option>' + list.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+    $("province").value = list.includes(current) ? current : "";
+  }
+
+  function readFilters() {
+    const f = Object.fromEntries(KEYS.map(k => [k, $(k).value.trim()]));
+    if (f.period) {
+      // Dall'ultimo esito disponibile: il periodo non si svuota se l'aggiornamento tarda.
+      const from = new Date(lastDate + "T12:00:00Z");
+      from.setUTCDate(from.getUTCDate() - Number(f.period) + 1);
+      f.from = from.toISOString().slice(0, 10);
+    }
+    return f;
+  }
+
+  const company = c => `<div class="company"><div class="name">${esc(c.name)}</div><div class="sub">${c.tax ? "P.IVA/CF " + esc(c.tax) : "P.IVA non indicata"}</div></div>`;
+
+  function companiesHtml(a) {
+    const head = a.companies.slice(0, 3).map(company).join("");
+    const rest = a.companies.slice(3);
+    const subs = a.subs.length ? `<details><summary>Subappaltatori (${a.subs.length})</summary>${a.subs.map(s =>
+      `<div class="company"><div class="name">${esc(s.name)}</div><div class="sub">${esc([s.tax, s.date && "autorizzato " + day(s.date), s.categories].filter(Boolean).join(" · "))}</div></div>`).join("")}</details>` : "";
+    return head + (rest.length ? `<details><summary>Altre ${rest.length} imprese</summary>${rest.map(company).join("")}</details>` : "") + subs;
+  }
+
+  function workHtml(a) {
+    const chips = a.categories.map(c => `<span class="chip${Awards.HEAVY.has(c) ? " heavy" : ""}" title="${esc(Awards.SOA[c] || "")}">${esc(c)}</span>`).join("") +
+      a.guessed.map(g => `<span class="chip guess${Awards.HEAVY_GROUPS.has(g) ? " heavy" : ""}" title="Stimato dall'oggetto: ANAC non indica la categoria SOA">${esc(Awards.GROUPS[g][0])} (stima)</span>`).join("");
+    const links = a.projects.slice(0, 3).map(p =>
+      `<div class="sub">Progetto: <a href="search.html?branch=${encodeURIComponent(p.branch)}&q=${encodeURIComponent(p.cup)}">${esc(p.cup)}</a></div>`).join("");
+    return `${esc(a.description || "Oggetto non indicato")}<div>${chips}${a.framework ? '<span class="chip framework">Accordo quadro</span>' : ""}</div>
+      ${links}${a.projects.length > 3 ? `<div class="sub">e altri ${a.projects.length - 3} progetti</div>` : ""}<div class="sub">CIG ${esc(a.cig)}</div>`;
+  }
+
+  function render() {
+    $("rows").innerHTML = shown.slice(0, visible).map(a => `<tr>
+      <td class="num" data-label="Esito">${day(a.date)}</td>
+      <td>${companiesHtml(a)}</td>
+      <td>${workHtml(a)}</td>
+      <td class="num name" data-label="${a.framework ? "Massimale" : "Importo"}">${a.doubtful ? '<span title="L\'importo pubblicato non è plausibile per un affidamento diretto">Da verificare</span>' : euro(a.amount)}</td>
+      <td data-label="Luogo">${esc(a.municipality || "Non indicato")}${a.province ? `<div class="sub">${esc(a.province)}</div>` : ""}<div class="sub">Filiale: <strong>${esc(branchName(a.branch))}</strong></div></td>
+      <td data-label="Committente">${esc(a.buyer)}</td>
+      <td><a href="${esc(Awards.noticeUrl(a))}" target="_blank" rel="noopener">Esito</a></td></tr>`).join("") ||
+      '<tr><td colspan="7" class="message">Nessun lavoro con questi filtri. Prova ad allargare periodo o importo.</td></tr>';
+    const left = shown.length - visible;
+    $("more").hidden = left <= 0;
+    $("more").textContent = `Mostra altri ${Math.min(PAGE, Math.max(left, 0))}`;
+    document.querySelectorAll("th[data-key]").forEach(th => {
+      if (th.dataset.key === order.key) th.setAttribute("aria-sort", order.dir === "asc" ? "ascending" : "descending");
+      else th.removeAttribute("aria-sort");
+    });
+  }
+
+  function apply() {
+    const f = readFilters();
+    shown = Awards.sort(Awards.filter(awards, f), order.key, order.dir);
+    visible = PAGE;
+    const firms = new Set(shown.flatMap(a => a.companies.map(c => c.id))).size;
+    $("count").innerHTML = `<strong>${shown.length.toLocaleString("it-IT")}</strong> lavori, <strong>${firms.toLocaleString("it-IT")}</strong> imprese aggiudicatarie`;
+    $("export").disabled = !shown.length;
+    const params = new URLSearchParams(KEYS.filter(k => f[k]).map(k => [k, f[k]]));
+    history.replaceState(null, "", params.size ? "?" + params : location.pathname);
+    render();
+  }
+
+  function download() {
+    const url = URL.createObjectURL(new Blob(["\ufeff" + Awards.csv(shown)], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    const branch = ($("branch").value || "tutte").replace(/[^a-z0-9]+/gi, "_").toLowerCase();
+    link.href = url;
+    link.download = `lavori_aggiudicati_${branch}_${lastDate}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function start(data) {
+    awards = Awards.decode(data);
+    lastDate = data.last_date;
+    $("intro").textContent = `Chi ha vinto i lavori pubblici da ${euro(data.min_amount)} in su, dal più recente. Esiti pubblicati dal ${day(data.first_date)} al ${day(data.last_date)}, anche quando il lavoro non ha un progetto nel radar.`;
+    const branches = [...new Set(awards.flatMap(a => a.branches))].sort((a, b) => (a === "DA VERIFICARE") - (b === "DA VERIFICARE") || branchName(a).localeCompare(branchName(b), "it"));
+    $("branch").insertAdjacentHTML("beforeend", branches.map(b => `<option value="${esc(b)}">${esc(branchName(b))}</option>`).join(""));
+    fillCategories();
+    const params = new URLSearchParams(location.search);
+    if ((params.get("branch") || "").toUpperCase() === "SALERNO") params.set("branch", "SALERNO");
+    $("branch").value = params.get("branch") || "";
+    fillProvinces();
+    KEYS.forEach(k => { if (params.get(k) !== null) $(k).value = params.get(k); });
+
+    let timer;
+    KEYS.forEach(k => $(k).addEventListener("input", () => {
+      if (k === "branch") fillProvinces();
+      clearTimeout(timer);
+      timer = setTimeout(apply, $(k).tagName === "INPUT" ? 250 : 0);
+    }));
+    document.querySelectorAll("th[data-key] button").forEach(b => b.addEventListener("click", () => {
+      const key = b.parentElement.dataset.key;
+      order = { key, dir: order.key === key ? (order.dir === "asc" ? "desc" : "asc") : (key === "date" || key === "amount" ? "desc" : "asc") };
+      apply();
+    }));
+    $("more").addEventListener("click", () => { visible += PAGE; render(); });
+    $("export").addEventListener("click", download);
+    $("reset").addEventListener("click", () => {
+      KEYS.forEach(k => { $(k).value = ""; });
+      order = { key: "date", dir: "desc" };
+      fillProvinces();
+      apply();
+    });
+    apply();
+  }
+
+  fetch("data/awards.json", { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(start)
+    .catch(err => {
+      console.error(err);
+      $("rows").innerHTML = '<tr><td colspan="7" class="message">Non riesco a caricare i lavori aggiudicati. Ricarica la pagina tra qualche minuto.</td></tr>';
+    });
+})();
+</script>
+</body>
+</html>

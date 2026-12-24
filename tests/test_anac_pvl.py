@@ -28,6 +28,16 @@ class PvlTest(unittest.TestCase):
         self.assertEqual((row["cig"], row["published"], row["amount_eur"]), ("BD8BB3742A", "2026-12-24", 154533.09))
         self.assertEqual((row["contractors"], row["contractor_tax_codes"]), ("ALFA / SRL | BETA", "1 | n.d."))
 
+    def test_place_category_cup_and_framework(self):
+        item = {"cig": "A", "valore_affidamento": 1.0, "aggiudicatari_ad": [{"soggetti": [{"denominazione": "G"}]}],
+                "descrizione": "Ponte - cup d71b19000550004 - " + "x" * 300, "luogo_istat": "SARNANO", "luogo_nuts": "Macerata",
+                "categorie": [{"codice": "OG 3"}, {"codice": "OG 2"}, {"codice": "OG 3"}], "accordo_quadro": "Accordo quadro, senza riapertura"}
+        (row,) = pvl.flatten(notice([item]), "affidamento")
+        self.assertEqual((row["municipality"], row["province"], row["categories"]), ("SARNANO", "Macerata", "OG 3 | OG 2"))
+        self.assertEqual((row["cup"], row["framework"]), ("D71B19000550004", "1"))
+        (row,) = pvl.flatten(notice([{**item, "descrizione": "x", "accordo_quadro": "Nulla", "categorie": None}]), "affidamento")
+        self.assertEqual((row["cup"], row["framework"], row["categories"]), ("", "", ""))
+
     def test_direct_award_and_exclusions(self):
         item = {"cig": "A", "valore_affidamento": 120130.0, "aggiudicatari_ad": [{"importo": 120130.0, "soggetti": [{"denominazione": "G"}]}]}
         self.assertEqual([r["amount_eur"] for r in pvl.flatten(notice([item]), "affidamento")], [120130.0])
