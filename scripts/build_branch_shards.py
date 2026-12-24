@@ -6,6 +6,8 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
+from shard_codec import compact_json, encode_record, write_json
+
 
 def safe_slug(value: str) -> str:
     value = str(value or "").strip()
@@ -86,21 +88,13 @@ def record_branch_list(record):
     return out
 
 
-def compact_json(payload):
-    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-
-
-def write_json(path: Path, payload):
-    path.write_text(compact_json(payload), encoding="utf-8", newline="\n")
-
-
-def split_records(records, max_bytes):
+def split_records(records, max_bytes, branch):
     chunks = []
     current = []
     current_size = 0
 
     for record in records:
-        record_size = len(compact_json(record).encode("utf-8")) + 2
+        record_size = len(compact_json(encode_record(record, branch)).encode("utf-8")) + 2
 
         if current and current_size + record_size > max_bytes:
             chunks.append(current)
@@ -162,7 +156,7 @@ def main():
     for branch_name in sorted(shards.keys()):
         slug = safe_slug(branch_name)
         rows = shards[branch_name]
-        chunks = split_records(rows, max_bytes)
+        chunks = split_records(rows, max_bytes, branch_name)
 
         branch_entry = {
             "branch": branch_name,

@@ -3,6 +3,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from shard_codec import read_json
+
 ROOT = Path(".")
 MATCHES = ROOT / "reports" / "national_anac_cup_cig_matches.csv"
 BRANCH_DIR = ROOT / "docs" / "data" / "branches"
@@ -35,7 +37,7 @@ def norm(value):
 
 
 def load_json_rows(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
 
     if isinstance(data, list):
         return data

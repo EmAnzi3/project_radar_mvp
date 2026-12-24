@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from apply_monthly_delta import record_key
+from shard_codec import read_json
 
 
 def extract_rows(payload):
@@ -57,7 +58,7 @@ def main() -> int:
             if not path.exists():
                 raise SystemExit(f"Shard mancante: {path}")
 
-            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload = read_json(path)
             part_rows = extract_rows(payload)
 
             print(f"[LOAD] {filename}: {len(part_rows):,}")

@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from shard_codec import read_json
+
 
 CHANGE_FIELDS = (
     "change_status",
@@ -61,7 +63,7 @@ def extract_rows(payload: Any) -> tuple[list[dict], str | None]:
 
 
 def load_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return read_json(path)
 
 
 def marker_from(record: dict) -> dict:

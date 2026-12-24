@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 from anac_sources import parse_amount
 from reapply_change_markers import record_key
+from shard_codec import read_json
 
 ROOT = Path(".")
 BRANCH_INDEX = ROOT / "docs" / "data" / "branches" / "index.json"
@@ -51,7 +52,7 @@ def norm(v):
 
 
 def load_rows(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
 
     if isinstance(data, list):
         return data

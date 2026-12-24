@@ -6,24 +6,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from apply_monthly_delta import extract_rows, record_key
+from shard_codec import read_json as load_json, write_json
 
 
 BADGE = "ANAC aggiunto"
-
-
-def load_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def write_json(path: Path, payload) -> None:
-    path.write_text(
-        json.dumps(
-            payload,
-            ensure_ascii=False,
-            separators=(",", ":"),
-        ),
-        encoding="utf-8",
-    )
 
 
 def save_rows(container, row_key, rows):

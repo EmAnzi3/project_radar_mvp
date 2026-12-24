@@ -6,6 +6,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from shard_codec import decode_container, read_json
+
 
 def clean(v):
     return str(v or "").strip()
@@ -80,7 +82,7 @@ def has_contractor(record):
 
 
 def load_bytes(raw):
-    return json.loads(raw.decode("utf-8-sig"))
+    return decode_container(json.loads(raw.decode("utf-8-sig")))
 
 
 def iter_fs_records(shard_dir):
@@ -88,9 +90,7 @@ def iter_fs_records(shard_dir):
         if path.name == "index.json":
             continue
 
-        payload = json.loads(
-            path.read_text(encoding="utf-8-sig")
-        )
+        payload = read_json(path)
 
         for row in extract_rows(payload):
             if isinstance(row, dict):

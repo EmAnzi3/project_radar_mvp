@@ -11,6 +11,8 @@ from typing import Any
 
 import requests
 
+from shard_codec import read_json
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MASTER = ROOT / "reports" / "master_projects.json"
 DEFAULT_BRANCH_INDEX = ROOT / "docs" / "data" / "branches" / "index.json"
@@ -116,7 +118,7 @@ def flatten(obj: Any, prefix: str = "") -> dict[str, Any]:
 
 
 def load_json_records(path: Path) -> list[dict[str, Any]]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
 
     if isinstance(data, list):
         return [x for x in data if isinstance(x, dict)]

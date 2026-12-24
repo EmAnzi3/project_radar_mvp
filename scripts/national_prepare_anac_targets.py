@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from anac_sources import parse_amount
+from shard_codec import read_json
 
 OUT = Path("reports/national_anac_cup_targets.csv")
 
@@ -17,7 +18,7 @@ def clean(value):
 
 
 def load_json_rows(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
 
     if isinstance(data, list):
         return data

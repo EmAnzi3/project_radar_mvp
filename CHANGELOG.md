@@ -4,6 +4,8 @@ Formato consigliato: voci brevi, orientate a cosa cambia per il progetto.
 
 ## Unreleased
 
+- 2026-12-24 — Dati per filiale in formato compatto senza perdita di informazioni: sito da 834 a 297 MB, nessun cambio a contenuti, filtri o viste. I file nel vecchio formato restano leggibili.
+
 - 2026-12-24 — ANAC: integrati gli aggiornamenti mensili di aggiudicatari e aggiudicazioni, con blocco della pubblicazione se i file coprono periodi troppo distanti. Corretti abbinamento impresa/P.IVA nei raggruppamenti, importi di aggiudicazione mancanti, totali nazionali della home e denominazioni "IMPRESA INESISTENTE".
 
 - 2026-12-22 — OpenCUP: download diretto con timeout espliciti e fallback di rete; recupero via release multipart da 1 GiB con SHA-256 e dimensione verificati, selezione esplicita e regressioni offline. Nessun cambio a filtri o viste.
