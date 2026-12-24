@@ -56,6 +56,14 @@ def inspect(raw_dir=RAW_DIR, count_rows=True):
     if months["aggiudicatari"] != months["aggiudicazioni"]:
         errors.append("I mesi disponibili per aggiudicatari e aggiudicazioni non coincidono")
 
+    # I subappalti integrano i dati: se mancano mesi si avvisa senza bloccare.
+    if (raw_dir / "subappalti.zip").exists():
+        sources = list_sources("subappalti", raw_dir)
+        latest = max(member_date(p) for p in sources)
+        if (cup_date - latest).days > MAX_GAP_DAYS:
+            warnings.append(f"subappalti: ultimo dato {latest}, CUP {cup_date}")
+        report["subappalti"] = {"latest_date": latest.isoformat(), "sources": [p.name for p in sources]}
+
     report["errors"], report["warnings"] = errors, warnings
     return report
 

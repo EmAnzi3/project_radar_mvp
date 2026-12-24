@@ -899,6 +899,8 @@
         <option value="">Tutti</option>
         <option value="with">Con aggiudicatario</option>
         <option value="without">Senza aggiudicatario</option>
+        <option value="subs">Con subappaltatori</option>
+        <option value="subs_recent">Subappalti autorizzati negli ultimi 6 mesi</option>
       </select></div>
       <div><label>Livello ANAC</label><select id="anacLevelFilter">
         <option value="">Tutti</option>
@@ -918,7 +920,7 @@
       <div><label>Valore max. progetto</label><input id="valueMax" type="number" min="0" step="100000" placeholder="es. 20000000"></div>
       <div><label>Data aggiud. da</label><input id="dateFrom" type="date"></div>
       <div><label>Data aggiud. a</label><input id="dateTo" type="date"></div>
-      <div><label>Testo libero</label><input id="q" placeholder="progetto, committente, aggiudicatario, CUP, CIG"></div>
+      <div><label>Testo libero</label><input id="q" placeholder="progetto, committente, impresa, P.IVA, CUP, CIG"></div>
       <div><label>&nbsp;</label><button onclick="resetFilters()">Reset</button><button class="export-btn" onclick="exportFilteredCsv()">Export CSV</button></div>
     </section>
 
@@ -952,6 +954,7 @@
   </main>
 
 <script src="shard_codec.js"></script>
+<script src="subcontractors.js"></script>
 <script>
 let records = [];
 let branchTerritory = {};
@@ -1271,6 +1274,8 @@ function applyFilters() {
     if (segment && !sameFilterValue(r.segment, segment)) return false;
     if (contractorFilter === "with" && !hasAnacContractor(r)) return false;
     if (contractorFilter === "without" && hasAnacContractor(r)) return false;
+    if (contractorFilter === "subs" && !Subcontractors.list(r).length) return false;
+    if (contractorFilter === "subs_recent" && !Subcontractors.isRecent(r)) return false;
     if (changeFilter) {
       const status = String(r.change_status || "").trim();
       const badges = Array.isArray(r.change_badges)
@@ -1303,7 +1308,9 @@ function applyFilters() {
         r.title, r.client, r.contractors, r.contractor_tax_codes,
         r.cup, r.cig, r.municipality, r.province, r.region,
         r.branch, r.branch_candidates,
-        r.anac_level_label, r.anac_level_detail, r.anac_level
+        r.anac_level_label, r.anac_level_detail, r.anac_level,
+        ...(r.awards || []).flatMap(a => [a.cig, a.contractors, a.contractor_tax_codes]),
+        Subcontractors.searchText(r)
       ].join(" ").toLowerCase();
       if (!blob.includes(q)) return false;
     }
@@ -1661,7 +1668,7 @@ function collectContractorItems(record) {
   const items = [];
   const seen = new Set();
 
-  function addItem(name, taxCode) {
+  function addItem(name, taxCode, award) {
     const n = String(name || "").trim();
     const t = String(taxCode || "").trim();
 
@@ -1674,7 +1681,8 @@ function collectContractorItems(record) {
     seen.add(key);
     items.push({
       name: n || "Operatore economico non indicato",
-      taxCode: t
+      taxCode: t,
+      award: award || null
     });
   }
 
@@ -1701,7 +1709,7 @@ function collectContractorItems(record) {
     const maxLen = Math.max(names.length, taxCodes.length);
 
     for (let i = 0; i < maxLen; i++) {
-      addItem(names[i] || names[0] || "", taxCodes[i] || "");
+      addItem(names[i] || names[0] || "", taxCodes[i] || "", award);
     }
   });
 
@@ -1719,6 +1727,19 @@ function collectContractorItems(record) {
   return items;
 }
 
+function awardFactsHtml(award) {
+  if (!award) return "";
+
+  const facts = [
+    award.award_date ? award.award_date.split("-").reverse().join("/") : "",
+    award.award_amount_eur ? formatItalianInteger(award.award_amount_eur) + " €" : "",
+    award.cig ? "CIG " + award.cig : "",
+    award.award_source ? "Fonte: " + award.award_source : ""
+  ].filter(Boolean).join(" · ");
+
+  return facts ? `<small>${escapeHtml(facts)}</small>` : "";
+}
+
 function contractorItemHtml(item) {
   const tax = item.taxCode
     ? `<small>P.IVA/CF: ${escapeHtml(item.taxCode)}</small>`
@@ -1728,6 +1749,7 @@ function contractorItemHtml(item) {
     <div class="oe-item">
       <strong>${escapeHtml(item.name)}</strong>
       ${tax}
+      ${awardFactsHtml(item.award)}
     </div>
   `;
 }
@@ -1755,7 +1777,8 @@ function contractorsPreviewHtml(r) {
   const items = collectContractorItems(r);
 
   if (!items.length) {
-    return `<span style="color:#64748b;">Non disponibile da OpenCUP</span>`;
+    return `<span style="color:#64748b;">Non disponibile da OpenCUP</span>`
+      + Subcontractors.detailsHtml(r, escapeHtml);
   }
 
   const previewItems = items.slice(0, 3);
@@ -1781,43 +1804,7 @@ function contractorsPreviewHtml(r) {
     </details>
   `;
 
-  return preview + details;
-}
-
-function awardsOeWithTaxHtml(a) {
-  const names = splitPipe(a.contractors || "");
-  const taxes = splitPipe(a.contractor_tax_codes || "");
-
-  return names.map((name, i) => {
-    const tax = taxes[i] || "";
-    return `
-      <div>
-        <strong>${escapeHtml(name)}</strong>
-        ${tax ? `<div class="tax-list">P.IVA / CF: ${escapeHtml(tax)}</div>` : ""}
-      </div>
-    `;
-  }).join("");
-}
-
-function awardsDetailHtml(r) {
-  const awards = Array.isArray(r.awards) ? r.awards : [];
-  if (!awards.length) return "";
-
-  return `
-    <strong>Dettaglio affidamenti ANAC (${awards.length})</strong>
-    ${awards.map(a => `
-      <div class="award-item">
-        <div><strong>CIG:</strong> ${escapeHtml(a.cig || "")}</div>
-        <div><strong>OE:</strong>${awardsOeWithTaxHtml(a)}</div>
-        <div class="small">
-          Data: ${escapeHtml(a.award_date || "")}
-          ${a.award_result ? " - Esito: " + escapeHtml(a.award_result) : ""}
-          ${a.award_amount_eur ? " - Importo: " + euro(a.award_amount_eur) : ""}
-          ${a.award_source ? " - Fonte: " + escapeHtml(a.award_source) : ""}
-        </div>
-      </div>
-    `).join("")}
-  `;
+  return preview + details + Subcontractors.detailsHtml(r, escapeHtml);
 }
 
 function toggleAwards(rowId) {
@@ -2630,7 +2617,10 @@ const searchDataReady = loadSearchData().catch(err => {
       "CUP",
       "CIG",
       "Novità ultimo aggiornamento",
-      "Link fonte"
+      "Link fonte",
+      "Subappaltatori",
+      "P.IVA/CF subappaltatori",
+      "Numero subappaltatori"
     ];
 
     const lines = [];
@@ -2665,7 +2655,10 @@ const searchDataReady = loadSearchData().catch(err => {
         record.cup,
         record.cig,
         changeLabel(record),
-        record.source_url || record.url
+        record.source_url || record.url,
+        Subcontractors.exportText(record, "name"),
+        Subcontractors.exportText(record, "tax_code"),
+        Subcontractors.list(record).length || ""
       ];
 
       lines.push(line.map(csvCell).join(";"));

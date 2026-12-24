@@ -20,7 +20,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 RAW_DIR = Path("data/raw/anac")
-DELTA_RE = re.compile(r"^(\d{8})-(aggiudicatari|aggiudicazioni)_csv\.zip$", re.I)
+DELTA_RE = re.compile(r"^(\d{8})-(aggiudicatari|aggiudicazioni|subappalti)_csv\.zip$", re.I)
 DATASETS = ("aggiudicatari", "aggiudicazioni")
 PLACEHOLDER_ID = "-1"
 
@@ -94,13 +94,13 @@ def member_date(path):
     return max(date(*i.date_time[:3]) for i in csv_members(path))
 
 
-def iter_rows(path):
+def iter_rows(path, required=("cig", "id_aggiudicazione")):
     """Restituisce (nome_csv, riga) per ogni riga dei CSV nello ZIP."""
     for info in csv_members(path):
         with zipfile.ZipFile(path) as archive, archive.open(info) as raw:
             text = io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline="")
             reader = csv.DictReader(text, delimiter=";")
-            missing = {"cig", "id_aggiudicazione"} - set(reader.fieldnames or [])
+            missing = set(required) - set(reader.fieldnames or [])
             if missing:
                 raise SystemExit(f"Colonne mancanti in {info.filename}: {sorted(missing)}")
             for row in reader:

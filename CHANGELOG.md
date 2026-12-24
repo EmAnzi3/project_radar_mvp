@@ -4,6 +4,8 @@ Formato consigliato: voci brevi, orientate a cosa cambia per il progetto.
 
 ## Unreleased
 
+- 2026-12-24 — Subappaltatori nella scheda progetto (ANAC e PNRR): 49.521 imprese su 41.956 progetti, con attività, data di autorizzazione e lavoro svolto. Due nuovi filtri, tre colonne in fondo all'export CSV, ricerca estesa a tutti gli aggiudicatari e ai subappaltatori. Corretto: importo, data, CIG e fonte dell'affidamento ora sono visibili nell'elenco aggiudicatari.
+
 - 2026-12-24 — Nuova fonte per gli aggiudicatari: Pubblicità legale ANAC, usata solo dove i file mensili non hanno il vincitore o l'importo e indicata su ogni affidamento. Prova locale: 2.790 progetti in più con aggiudicatario, nessun affidamento esistente modificato.
 
 - 2026-12-24 — Dati per filiale in formato compatto senza perdita di informazioni: sito da 834 a 297 MB, nessun cambio a contenuti, filtri o viste. I file nel vecchio formato restano leggibili.
