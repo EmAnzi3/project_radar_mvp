@@ -3,31 +3,31 @@
   "funnel": {
     "technical_match_projects": 247688,
     "technical_match_pct": 47.46,
-    "enriched_projects": 189581,
-    "enriched_pct": 36.32,
-    "confirmed_projects": 150760,
-    "confirmed_pct": 28.89
+    "enriched_projects": 190172,
+    "enriched_pct": 36.44,
+    "confirmed_projects": 153551,
+    "confirmed_pct": 29.42
   },
   "exclusive_levels": {
     "confirmed": {
-      "count": 150760,
-      "pct": 28.89
+      "count": 153551,
+      "pct": 29.42
     },
     "none": {
       "count": 274239,
       "pct": 52.54
     },
     "review": {
-      "count": 4746,
-      "pct": 0.91
+      "count": 3901,
+      "pct": 0.75
     },
     "small": {
-      "count": 34075,
-      "pct": 6.53
+      "count": 32720,
+      "pct": 6.27
     },
     "technical": {
-      "count": 58107,
-      "pct": 11.13
+      "count": 57516,
+      "pct": 11.02
     }
   },
   "labels": {
