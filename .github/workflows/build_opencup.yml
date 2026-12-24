@@ -70,6 +70,7 @@ jobs:
           gh release download anac-raw-2026 --pattern "aggiudicazioni.zip" --dir data/raw/anac --clobber
           # Se gli aggiornamenti mancano quando servono, il controllo seguente blocca il workflow.
           gh release download anac-raw-2026 --pattern "*-aggiudicatari_csv.zip" --pattern "*-aggiudicazioni_csv.zip" --dir data/raw/anac --clobber || echo "::warning::Nessun aggiornamento mensile ANAC scaricato"
+          gh release download anac-raw-2026 --pattern "pvl.csv.gz" --dir data/raw/anac --clobber || echo "::warning::File pubblicità legale ANAC non presente nella release"
           ls -lh data/raw/anac
 
       - name: Set up Python

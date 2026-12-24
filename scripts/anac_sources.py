@@ -12,6 +12,7 @@ Regole di unione:
 """
 
 import csv
+import gzip
 import io
 import re
 import zipfile
@@ -27,6 +28,10 @@ PLACEHOLDER_ID = "-1"
 ANAC_UNKNOWN_NAME = "IMPRESA INESISTENTE"
 UNKNOWN_NAME = "Denominazione non disponibile"
 UNKNOWN_TAX = "n.d."
+
+# Esiti raccolti da scripts/fetch_anac_pvl.py: colmano i vuoti dei file mensili.
+PVL_FILE = RAW_DIR / "pvl.csv.gz"
+PVL_SOURCE = "Pubblicità legale ANAC"
 
 
 def clean(value):
@@ -128,3 +133,21 @@ def load_merged(dataset, cigs, raw_dir=RAW_DIR):
         cig: [item for rows in awards.values() for item in rows]
         for cig, awards in merged.items()
     }
+
+
+def load_pvl_awards(cigs, path=PVL_FILE):
+    """Ultimo esito con vincitore pubblicato per ciascun CIG richiesto."""
+    if not Path(path).exists():
+        print(f"::warning::File assente, fonte non usata: {path}")
+        return {}
+
+    awards = {}
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter=";"):
+            cig = row["cig"]
+            if cig not in cigs or row["kind"] == "bando" or not row["contractors"]:
+                continue
+            if cig not in awards or row["published"] >= awards[cig]["published"]:
+                awards[cig] = row
+    print(f"{PVL_SOURCE}: esiti per {len(awards):,} CIG target")
+    return awards

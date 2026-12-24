@@ -353,6 +353,7 @@ def normalize(r, source_name):
         "award_amount_eur": clean(r.get("award_amount_eur")),
         "award_share_pct": rounded(r.get("award_share_pct")),
         "award_weight": clean(r.get("award_weight")),
+        "award_source": clean(r.get("award_source")),
         "source_url": clean(r.get("source_url") or r.get("url")),
         "has_anac": bool(clean(r.get("cig")) or clean(r.get("contractors")) or clean(r.get("award_date"))),
     }
@@ -523,7 +524,8 @@ def group_projects(rows):
                     "award_result": r.get("award_result", ""),
                     "award_criteria": r.get("award_criteria", ""),
                     "included_services": r.get("included_services", ""),
-                    "id_aggiudicazione": r.get("id_aggiudicazione", "")
+                    "id_aggiudicazione": r.get("id_aggiudicazione", ""),
+                    "award_source": r.get("award_source", "")
                 }
                 awards.append(award)
 
@@ -532,6 +534,8 @@ def group_projects(rows):
                     if c and c not in contractors_seen:
                         contractors_seen.append(c)
 
+        # La fonte e' indicata su ogni affidamento, non sul progetto.
+        base.pop("award_source", None)
         base["awards"] = awards
         base["awards_count"] = len(awards)
         base["has_anac"] = bool(awards)

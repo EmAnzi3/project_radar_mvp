@@ -127,6 +127,7 @@ AWARD_RULES = [
     ("award_criteria", lambda a, r: ""),
     ("included_services", lambda a, r: ""),
     ("id_aggiudicazione", lambda a, r: ""),
+    ("award_source", lambda a, r: ""),
 ]
 RULES = [
     ("cup", text),

@@ -1,5 +1,17 @@
 # Current State
 
+### Aggiudicatari — Pubblicità legale ANAC 2026-12-24
+
+`scripts/fetch_anac_pvl.py` raccoglie esiti, affidamenti diretti e bandi da 100.000 € in su, al massimo una richiesta al secondo, nel file `pvl.csv.gz` della release `anac-raw-2026`. "Refresh ANAC only" lo aggiorna (ultimi 14 giorni) e lo ricarica; se il sito non risponde usa l'ultimo file. Primo caricamento: dal 2026-01-01.
+
+- I file mensili ANAC hanno sempre la precedenza; un esito diverso da "aggiudicata" non viene mai sostituito.
+- Se manca la data di aggiudicazione si usa quella di pubblicazione dell'esito.
+- L'ordinamento per data nella richiesta è obbligatorio: senza, le pagine si sovrappongono e si perdono avvisi.
+- I CIG si collegano ai progetti tramite `cup.zip`: quelli emessi dopo l'ultimo file CUP compaiono al mese successivo.
+- I bandi sono raccolti ma non ancora mostrati.
+
+Fonti misurate e non integrate, progetti senza aggiudicatario confermato: PNRR Italia Domani circa 320 (affidamenti coerenti da 100.000 €), OpenCoesione circa 1.800 ma in gran parte vecchi e misti a professionisti, TED nessun risultato su 100 ricerche per CUP.
+
 ### Dati per filiale — formato compatto 2026-12-24
 
 I file in `docs/data/branches` omettono i campi vuoti o ricavabili da altri. Le regole sono in `scripts/shard_codec.py` e, per la pagina di ricerca, in `docs/shard_codec.js`: **vanno modificate sempre insieme** (il test `tests/test_shard_codec.py` le confronta). Per leggere o scrivere questi file usare `read_json` e `write_json`, mai `json.loads` diretto. Un campo nuovo non previsto viene conservato com'è.

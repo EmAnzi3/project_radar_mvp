@@ -294,6 +294,7 @@ def main():
                 "included_services": clean(row.get("included_services")),
                 "id_aggiudicazione": clean(row.get("id_aggiudicazione")),
                 "source_url": clean(row.get("source_url")),
+                "award_source": clean(row.get("award_source")),
                 "_contractors": {},
             }
 
@@ -393,6 +394,7 @@ def main():
         "included_services",
         "id_aggiudicazione",
         "source_url",
+        "award_source",
     ]
 
     with OUT_CSV.open("w", encoding="utf-8-sig", newline="") as f:

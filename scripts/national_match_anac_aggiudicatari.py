@@ -1,7 +1,7 @@
 ﻿import csv
 from pathlib import Path
 
-from anac_sources import contractor_name, load_merged
+from anac_sources import PVL_SOURCE, UNKNOWN_TAX, contractor_name, load_merged, load_pvl_awards
 
 
 CIG_TARGETS = Path("reports/national_anac_cig_targets.csv")
@@ -81,6 +81,24 @@ def main():
             if key not in seen:
                 seen.add(key)
                 matches.append(match)
+
+    # La pubblicita' legale interviene solo dove i file mensili non hanno nomi.
+    covered = {match["cig"] for match in matches}
+    pvl_awards = load_pvl_awards(cigs - covered)
+    for cig, award in pvl_awards.items():
+        names = award["contractors"].split(" | ")
+        taxes = award["contractor_tax_codes"].split(" | ")
+        for name, tax_code in zip(names, taxes):
+            matches.append({
+                "cig": cig,
+                "cups": cig_to_cups.get(cig, ""),
+                "contractor_name": contractor_name("" if name == UNKNOWN_TAX else name),
+                "contractor_tax_code": "" if tax_code == UNKNOWN_TAX else tax_code,
+                "contractor_vat": "",
+                "contractor_role": "",
+                "source_dataset": PVL_SOURCE,
+            })
+    print(f"CIG con aggiudicatario solo da {PVL_SOURCE}: {len(pvl_awards):,}")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
 
