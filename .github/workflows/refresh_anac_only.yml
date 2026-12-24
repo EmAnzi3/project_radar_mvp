@@ -102,7 +102,20 @@ jobs:
             --dir data/raw/anac \
             --clobber
 
+          # Aggiornamenti mensili: assenti solo subito dopo un nuovo file completo.
+          # Se mancano quando servono, il controllo successivo blocca il workflow.
+          gh release download anac-raw-2026 \
+            --pattern "*-aggiudicatari_csv.zip" \
+            --pattern "*-aggiudicazioni_csv.zip" \
+            --dir data/raw/anac \
+            --clobber \
+            || echo "::warning::Nessun aggiornamento mensile ANAC scaricato"
+
           ls -lh data/raw/anac
+
+      - name: Check ANAC source freshness
+        run: |
+          python -u scripts/check_anac_sources.py
 
       - name: Prepare ANAC CUP targets
         run: |

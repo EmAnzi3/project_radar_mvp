@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from anac_sources import parse_amount
+
 OUT = Path("reports/national_anac_cup_targets.csv")
 
 INPUT_JSON = Path("docs/national_operational_data.json")
@@ -12,15 +14,6 @@ INPUT_CSV_FALLBACK = Path("reports/national_operational_shortlist.csv")
 
 def clean(value):
     return str(value or "").replace("\ufeff", "").strip()
-
-
-def to_float(value):
-    text = clean(value)
-    text = text.replace("€", "").replace(" ", "").replace(".", "").replace(",", ".")
-    try:
-        return float(text)
-    except Exception:
-        return 0.0
 
 
 def load_json_rows(path):
@@ -118,8 +111,8 @@ def normalized_target(row):
 
 def rank_target(row):
     return (
-        to_float(row.get("operational_score")),
-        to_float(row.get("value_eur")),
+        parse_amount(row.get("operational_score")),
+        parse_amount(row.get("value_eur")),
         1 if clean(row.get("title")) else 0,
     )
 
@@ -145,8 +138,8 @@ def main():
     rows = sorted(
         by_cup.values(),
         key=lambda r: (
-            -to_float(r.get("operational_score")),
-            -to_float(r.get("value_eur")),
+            -parse_amount(r.get("operational_score")),
+            -parse_amount(r.get("value_eur")),
             r.get("cup"),
         ),
     )

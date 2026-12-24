@@ -68,6 +68,8 @@ jobs:
           gh release download anac-raw-2026 --pattern "cup.zip" --dir data/raw/anac --clobber
           gh release download anac-raw-2026 --pattern "aggiudicatari.zip" --dir data/raw/anac --clobber
           gh release download anac-raw-2026 --pattern "aggiudicazioni.zip" --dir data/raw/anac --clobber
+          # Se gli aggiornamenti mancano quando servono, il controllo seguente blocca il workflow.
+          gh release download anac-raw-2026 --pattern "*-aggiudicatari_csv.zip" --pattern "*-aggiudicazioni_csv.zip" --dir data/raw/anac --clobber || echo "::warning::Nessun aggiornamento mensile ANAC scaricato"
           ls -lh data/raw/anac
 
       - name: Set up Python
@@ -79,6 +81,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install duckdb
+
+      - name: Check ANAC source freshness
+        run: |
+          python -u scripts/check_anac_sources.py
 
       - name: Resolve latest OpenCUP download
         id: opencup

@@ -5,6 +5,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from anac_sources import ANAC_UNKNOWN_NAME, UNKNOWN_NAME, UNKNOWN_TAX
+
 
 CHANGE_FIELDS = {
     "change_status",
@@ -24,10 +26,8 @@ SIGNATURE_FIELDS = [
     "client",
     "contractors",
     "contractor_tax_codes",
-    "contractors_summary",
     "award_date",
     "award_result",
-    "award_amount_eur",
     "awards_count",
     "has_anac",
     "branch",
@@ -127,6 +127,21 @@ def has_contractor(record):
     return False
 
 
+def stable_list(value):
+    """Elenco imprese indipendente da ordine, duplicati ed etichette tecniche.
+
+    Senza questa normalizzazione una correzione di formato segnerebbe come
+    "Aggiornato" decine di migliaia di progetti invariati.
+    """
+    items = set()
+    for item in clean(value).split("|"):
+        item = " ".join(item.split())
+        item = item.replace(ANAC_UNKNOWN_NAME, UNKNOWN_NAME)
+        if item and item != UNKNOWN_TAX:
+            items.add(item)
+    return " | ".join(sorted(items))
+
+
 def compact_awards(record):
     awards = record.get("awards")
     if not isinstance(awards, list):
@@ -140,11 +155,10 @@ def compact_awards(record):
 
         compact.append({
             "cig": clean(award.get("cig")),
-            "contractors": clean(award.get("contractors") or award.get("contractor_name")),
-            "contractor_tax_codes": clean(award.get("contractor_tax_codes") or award.get("contractor_tax_code")),
+            "contractors": stable_list(award.get("contractors") or award.get("contractor_name")),
+            "contractor_tax_codes": stable_list(award.get("contractor_tax_codes") or award.get("contractor_tax_code")),
             "award_date": clean(award.get("award_date")),
             "award_result": clean(award.get("award_result")),
-            "award_amount_eur": clean(award.get("award_amount_eur")),
         })
 
     return sorted(
@@ -162,6 +176,9 @@ def record_signature(record):
         field: clean(record.get(field))
         for field in SIGNATURE_FIELDS
     }
+
+    for field in ("contractors", "contractor_tax_codes"):
+        payload[field] = stable_list(record.get(field))
 
     payload["has_contractor"] = has_contractor(record)
     payload["awards"] = compact_awards(record)

@@ -1,5 +1,13 @@
 # Current State
 
+### ANAC — aggiornamenti mensili 2026-12-24
+
+La release `anac-raw-2026` deve contenere `cup.zip`, i due file completi e **tutti** gli aggiornamenti mensili successivi, con il nome originale ANAC (`AAAAMMGG-aggiudicatari_csv.zip`, `AAAAMMGG-aggiudicazioni_csv.zip`). `scripts/anac_sources.py` li unisce; `scripts/check_anac_sources.py` ferma i workflow se la distanza dal file CUP supera 45 giorni o manca un mese, e segnala i file con poche righe. Con un nuovo file completo gli aggiornamenti precedenti vengono ignorati da soli.
+
+Dalla cartella Downloads: `gh release upload anac-raw-2026 (Get-ChildItem 2026*-aggiudica*_csv.zip).FullName --clobber`, poi avviare "Refresh ANAC only".
+
+Prova locale sui file fino al 2026-12-01: progetti con aggiudicatario >=100k da 132.783 a 150.760. Il file di novembre ha volumi anomali (ottobre 2026 quasi vuoto): da ricontrollare al prossimo aggiornamento.
+
 ### OpenCUP — recupero download 2026-12-22
 
 Timeout TCP ricorrente dal runner GitHub, anche nell'esecuzione 51020330769. Download diretto con curl e retry IPv4/default; percorso esplicito via release multipart per l'archivio ufficiale scaricato dall'operatore, manifest SHA-256 e dimensione verificati prima del parsing. Nessun fallback storico automatico, nessun cambio al dataset Wind o alle guardie di pubblicazione. Verifica end-to-end da eseguire con un archivio reale.

@@ -1811,7 +1811,7 @@ function awardsDetailHtml(r) {
         <div class="small">
           Data: ${escapeHtml(a.award_date || "")}
           ${a.award_result ? " - Esito: " + escapeHtml(a.award_result) : ""}
-          ${a.award_amount_eur ? " ? Importo: " + euro(a.award_amount_eur) : ""}
+          ${a.award_amount_eur ? " - Importo: " + euro(a.award_amount_eur) : ""}
         </div>
       </div>
     `).join("")}

@@ -1,11 +1,11 @@
 ﻿import csv
-import zipfile
 from pathlib import Path
 from datetime import datetime
 
+from anac_sources import load_merged
+
 
 STEP1 = Path("reports/national_anac_operational_enriched_step1.csv")
-AGGIUDICAZIONI_ZIP = Path("data/raw/anac/aggiudicazioni.zip")
 
 OUT = Path("reports/national_anac_operational_enriched_step2.csv")
 OUT_HTML = Path("docs/national_anac_enriched.html")
@@ -35,11 +35,6 @@ def parse_date(value):
             pass
 
     return None
-
-
-def detect_delimiter(sample: str) -> str:
-    candidates = [";", ",", "|", "\t"]
-    return max(candidates, key=lambda d: sample.count(d))
 
 
 def load_step1():
@@ -91,60 +86,15 @@ def score_aggiudicazione(row):
 
 
 def load_aggiudicazioni(cigs):
-    if not AGGIUDICAZIONI_ZIP.exists():
-        raise SystemExit(
-            f"File non trovato: {AGGIUDICAZIONI_ZIP}\n"
-            "Scarica il dataset ANAC aggiudicazioni e salvalo come data/raw/anac/aggiudicazioni.zip"
-        )
-
     best_by_cig = {}
-    all_matches = 0
-    scanned = 0
+    for cig, items in load_merged("aggiudicazioni", cigs).items():
+        # A parita' di punteggio prevale l'ultima riga, cioe' la fonte piu' recente.
+        for _, row in items:
+            current = best_by_cig.get(cig)
+            if current is None or score_aggiudicazione(row) >= score_aggiudicazione(current):
+                best_by_cig[cig] = row
 
-    with zipfile.ZipFile(AGGIUDICAZIONI_ZIP) as z:
-        csv_names = [n for n in z.namelist() if n.lower().endswith(".csv")]
-
-        if not csv_names:
-            raise SystemExit("Nessun CSV trovato nello ZIP aggiudicazioni.")
-
-        print(f"CSV nello ZIP: {csv_names}")
-
-        for csv_name in csv_names:
-            print(f"Leggo: {csv_name}")
-
-            with z.open(csv_name) as raw:
-                sample = raw.read(8192).decode("utf-8-sig", errors="ignore")
-                delimiter = detect_delimiter(sample)
-
-            with z.open(csv_name) as raw:
-                wrapper = (line.decode("utf-8-sig", errors="ignore") for line in raw)
-                reader = csv.DictReader(wrapper, delimiter=delimiter)
-
-                print("Campi:", reader.fieldnames)
-
-                for row in reader:
-                    scanned += 1
-
-                    if scanned % 500_000 == 0:
-                        print(f"Righe lette: {scanned:,} | CIG aggiudicazione trovati: {len(best_by_cig):,}")
-
-                    cig = clean(row.get("cig"))
-                    if cig not in cigs:
-                        continue
-
-                    all_matches += 1
-
-                    current = best_by_cig.get(cig)
-                    if current is None:
-                        best_by_cig[cig] = row
-                    else:
-                        if score_aggiudicazione(row) > score_aggiudicazione(current):
-                            best_by_cig[cig] = row
-
-    print(f"Righe lette: {scanned:,}")
-    print(f"Match aggiudicazioni grezzi: {all_matches:,}")
     print(f"CIG con dati aggiudicazione: {len(best_by_cig):,}")
-
     return best_by_cig
 
 
