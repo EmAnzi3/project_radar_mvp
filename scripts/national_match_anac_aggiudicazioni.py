@@ -2,7 +2,7 @@
 from pathlib import Path
 from datetime import datetime
 
-from anac_sources import load_merged
+from anac_sources import PVL_SOURCE, load_merged, load_pvl_awards
 
 
 STEP1 = Path("reports/national_anac_operational_enriched_step1.csv")
@@ -94,7 +94,34 @@ def load_aggiudicazioni(cigs):
             if current is None or score_aggiudicazione(row) >= score_aggiudicazione(current):
                 best_by_cig[cig] = row
 
+    # Un esito ANAC diverso da "aggiudicata" non viene mai sostituito.
+    incomplete = {
+        cig for cig in cigs
+        if cig not in best_by_cig or (
+            clean(best_by_cig[cig].get("cod_esito")) == "1"
+            and to_float(best_by_cig[cig].get("importo_aggiudicazione")) <= 0
+        )
+    }
+    filled = 0
+    for cig, award in load_pvl_awards(incomplete).items():
+        if to_float(award["amount_eur"]) <= 0:
+            continue
+        filled += 1
+        best_by_cig[cig] = {
+            **best_by_cig.get(cig, {}),
+            "esito": "AGGIUDICATA",
+            "cod_esito": "1",
+            "importo_aggiudicazione": award["amount_eur"],
+            # Data di pubblicazione dell'esito, se manca quella di aggiudicazione.
+            "data_aggiudicazione_definitiva": (
+                clean(best_by_cig.get(cig, {}).get("data_aggiudicazione_definitiva"))
+                or award["published"]
+            ),
+            "award_source": PVL_SOURCE,
+        }
+
     print(f"CIG con dati aggiudicazione: {len(best_by_cig):,}")
+    print(f"di cui completati da {PVL_SOURCE}: {filled:,}")
     return best_by_cig
 
 
@@ -138,6 +165,7 @@ def main():
             "subcontracting": clean(agg.get("flag_subappalto")),
             "id_aggiudicazione": clean(agg.get("id_aggiudicazione")),
             "included_services": clean(agg.get("PRESTAZIONI_COMPRESE")),
+            "award_source": clean(agg.get("award_source")),
         })
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -170,6 +198,7 @@ def main():
         "id_aggiudicazione",
         "source_url",
         "source_dataset",
+        "award_source",
     ]
 
     with OUT.open("w", encoding="utf-8-sig", newline="") as f:

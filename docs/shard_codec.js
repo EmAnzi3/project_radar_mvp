@@ -78,7 +78,8 @@
     ["award_result", () => "AGGIUDICATA"],
     ["award_criteria", empty],
     ["included_services", empty],
-    ["id_aggiudicazione", empty]
+    ["id_aggiudicazione", empty],
+    ["award_source", empty]
   ];
   const RULES = [
     ["cup", empty],

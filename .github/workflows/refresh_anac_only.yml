@@ -111,7 +111,24 @@ jobs:
             --clobber \
             || echo "::warning::Nessun aggiornamento mensile ANAC scaricato"
 
+          gh release download anac-raw-2026 \
+            --pattern "pvl.csv.gz" \
+            --dir data/raw/anac \
+            --clobber \
+            || echo "::warning::File pubblicità legale ANAC non presente nella release"
+
           ls -lh data/raw/anac
+
+      - name: Update awards from ANAC legal notices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Fonte integrativa: se non risponde si usa l'ultimo file disponibile.
+          if [ -f data/raw/anac/pvl.csv.gz ]; then
+            timeout 25m python -u scripts/fetch_anac_pvl.py \
+              || echo "::warning::Aggiornamento pubblicità legale ANAC non completato"
+            gh release upload anac-raw-2026 data/raw/anac/pvl.csv.gz --clobber
+          fi
 
       - name: Check ANAC source freshness
         run: |

@@ -1813,6 +1813,7 @@ function awardsDetailHtml(r) {
           Data: ${escapeHtml(a.award_date || "")}
           ${a.award_result ? " - Esito: " + escapeHtml(a.award_result) : ""}
           ${a.award_amount_eur ? " - Importo: " + euro(a.award_amount_eur) : ""}
+          ${a.award_source ? " - Fonte: " + escapeHtml(a.award_source) : ""}
         </div>
       </div>
     `).join("")}
