@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T15:41:54.624408+00:00",
+  "generated_at_utc": "2026-12-24T16:34:14.366187+00:00",
   "raw_rows": 559353,
   "total_records": 521927,
   "with_contractor": 153551,
@@ -937,273 +937,273 @@
       "file": "Roma_Nomentana.json",
       "branch": "Roma_Nomentana",
       "records": 53213,
-      "mb": 25.33,
+      "mb": 26.23,
       "status": "ok"
     },
     {
       "file": "Catania.json",
       "branch": "Catania",
       "records": 46898,
-      "mb": 22.25,
-      "status": "ok"
-    },
-    {
-      "file": "Napoli.json",
-      "branch": "Napoli",
-      "records": 37918,
-      "mb": 18.07,
+      "mb": 22.58,
       "status": "ok"
     },
     {
       "file": "Bari.json",
       "branch": "Bari",
       "records": 36098,
-      "mb": 17.91,
+      "mb": 18.84,
+      "status": "ok"
+    },
+    {
+      "file": "Napoli.json",
+      "branch": "Napoli",
+      "records": 37918,
+      "mb": 18.36,
       "status": "ok"
     },
     {
       "file": "Rimini.json",
       "branch": "Rimini",
       "records": 33737,
-      "mb": 16.13,
+      "mb": 18.35,
       "status": "ok"
     },
     {
       "file": "Cosenza.json",
       "branch": "Cosenza",
       "records": 29482,
-      "mb": 14.61,
+      "mb": 14.83,
       "status": "ok"
     },
     {
       "file": "Roma_Aurelia.json",
       "branch": "Roma_Aurelia",
       "records": 19765,
-      "mb": 11.38,
+      "mb": 11.84,
       "status": "ok"
     },
     {
       "file": "AMBIGUA.json",
       "branch": "AMBIGUA",
       "records": 15861,
-      "mb": 10.28,
-      "status": "ok"
-    },
-    {
-      "file": "SALERNO.json",
-      "branch": "SALERNO",
-      "records": 21015,
-      "mb": 10.16,
+      "mb": 11.04,
       "status": "ok"
     },
     {
       "file": "Torino.json",
       "branch": "Torino",
       "records": 19259,
-      "mb": 9.48,
+      "mb": 10.51,
+      "status": "ok"
+    },
+    {
+      "file": "SALERNO.json",
+      "branch": "SALERNO",
+      "records": 21015,
+      "mb": 10.4,
       "status": "ok"
     },
     {
       "file": "Udine.json",
       "branch": "Udine",
       "records": 16237,
-      "mb": 8.01,
-      "status": "ok"
-    },
-    {
-      "file": "Firenze.json",
-      "branch": "Firenze",
-      "records": 14086,
-      "mb": 7.19,
+      "mb": 9.5,
       "status": "ok"
     },
     {
       "file": "Milano_Ovest.json",
       "branch": "Milano_Ovest",
       "records": 12835,
-      "mb": 7.14,
+      "mb": 8.05,
+      "status": "ok"
+    },
+    {
+      "file": "Firenze.json",
+      "branch": "Firenze",
+      "records": 14086,
+      "mb": 8.0,
       "status": "ok"
     },
     {
       "file": "Padova.json",
       "branch": "Padova",
       "records": 13070,
-      "mb": 6.45,
+      "mb": 7.35,
       "status": "ok"
     },
     {
       "file": "Cagliari.json",
       "branch": "Cagliari",
       "records": 11519,
-      "mb": 6.11,
-      "status": "ok"
-    },
-    {
-      "file": "Sassari.json",
-      "branch": "Sassari",
-      "records": 11904,
-      "mb": 5.85,
+      "mb": 6.39,
       "status": "ok"
     },
     {
       "file": "Milano_Nord.json",
       "branch": "Milano_Nord",
       "records": 9581,
-      "mb": 5.63,
+      "mb": 6.37,
       "status": "ok"
     },
     {
       "file": "Milano_Sud.json",
       "branch": "Milano_Sud",
       "records": 9598,
-      "mb": 5.61,
+      "mb": 6.34,
       "status": "ok"
     },
     {
-      "file": "Frosinone.json",
-      "branch": "Frosinone",
-      "records": 11744,
-      "mb": 5.54,
+      "file": "Sassari.json",
+      "branch": "Sassari",
+      "records": 11904,
+      "mb": 6.09,
       "status": "ok"
     },
     {
       "file": "Perugia.json",
       "branch": "Perugia",
       "records": 12139,
-      "mb": 5.23,
+      "mb": 5.73,
+      "status": "ok"
+    },
+    {
+      "file": "Frosinone.json",
+      "branch": "Frosinone",
+      "records": 11744,
+      "mb": 5.68,
       "status": "ok"
     },
     {
       "file": "Brescia.json",
       "branch": "Brescia",
       "records": 10385,
-      "mb": 4.96,
+      "mb": 5.5,
       "status": "ok"
     },
     {
       "file": "Bologna.json",
       "branch": "Bologna",
       "records": 9244,
-      "mb": 4.68,
+      "mb": 5.49,
       "status": "ok"
     },
     {
       "file": "Bolzano.json",
       "branch": "Bolzano",
       "records": 9017,
-      "mb": 4.6,
-      "status": "ok"
-    },
-    {
-      "file": "Verona.json",
-      "branch": "Verona",
-      "records": 8504,
-      "mb": 4.28,
-      "status": "ok"
-    },
-    {
-      "file": "Milano_Est.json",
-      "branch": "Milano_Est",
-      "records": 6683,
-      "mb": 4.17,
+      "mb": 5.33,
       "status": "ok"
     },
     {
       "file": "Parma.json",
       "branch": "Parma",
       "records": 7405,
-      "mb": 3.97,
+      "mb": 5.0,
       "status": "ok"
     },
     {
-      "file": "Livorno.json",
-      "branch": "Livorno",
-      "records": 7514,
-      "mb": 3.77,
+      "file": "Verona.json",
+      "branch": "Verona",
+      "records": 8504,
+      "mb": 4.83,
+      "status": "ok"
+    },
+    {
+      "file": "Milano_Est.json",
+      "branch": "Milano_Est",
+      "records": 6683,
+      "mb": 4.79,
       "status": "ok"
     },
     {
       "file": "Treviso.json",
       "branch": "Treviso",
       "records": 7267,
-      "mb": 3.74,
+      "mb": 4.5,
       "status": "ok"
     },
     {
       "file": "Trento.json",
       "branch": "Trento",
       "records": 6399,
-      "mb": 3.65,
+      "mb": 4.42,
+      "status": "ok"
+    },
+    {
+      "file": "Livorno.json",
+      "branch": "Livorno",
+      "records": 7514,
+      "mb": 4.29,
       "status": "ok"
     },
     {
       "file": "Lucca.json",
       "branch": "Lucca",
       "records": 6897,
-      "mb": 3.5,
+      "mb": 3.84,
       "status": "ok"
     },
     {
       "file": "Bergamo.json",
       "branch": "Bergamo",
       "records": 7276,
-      "mb": 3.39,
-      "status": "ok"
-    },
-    {
-      "file": "Cuneo.json",
-      "branch": "Cuneo",
-      "records": 6437,
-      "mb": 2.97,
+      "mb": 3.74,
       "status": "ok"
     },
     {
       "file": "Genova.json",
       "branch": "Genova",
       "records": 5876,
-      "mb": 2.93,
-      "status": "ok"
-    },
-    {
-      "file": "Sassuolo.json",
-      "branch": "Sassuolo",
-      "records": 5719,
-      "mb": 2.63,
+      "mb": 3.29,
       "status": "ok"
     },
     {
       "file": "Venezia.json",
       "branch": "Venezia",
       "records": 4959,
-      "mb": 2.56,
+      "mb": 3.22,
+      "status": "ok"
+    },
+    {
+      "file": "Cuneo.json",
+      "branch": "Cuneo",
+      "records": 6437,
+      "mb": 3.21,
+      "status": "ok"
+    },
+    {
+      "file": "Sassuolo.json",
+      "branch": "Sassuolo",
+      "records": 5719,
+      "mb": 3.12,
       "status": "ok"
     },
     {
       "file": "Albenga.json",
       "branch": "Albenga",
       "records": 4887,
-      "mb": 2.4,
+      "mb": 2.61,
       "status": "ok"
     },
     {
       "file": "NON_ASSEGNATA.json",
       "branch": "NON_ASSEGNATA",
       "records": 3063,
-      "mb": 2.06,
+      "mb": 2.13,
       "status": "ok"
     },
     {
       "file": "Sondrio.json",
       "branch": "Sondrio",
       "records": 2979,
-      "mb": 1.44,
+      "mb": 1.56,
       "status": "ok"
     },
     {
       "file": "Lecco.json",
       "branch": "Lecco",
       "records": 2883,
-      "mb": 1.37,
+      "mb": 1.55,
       "status": "ok"
     }
   ],
