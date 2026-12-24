@@ -1,13 +1,21 @@
 {
-  "generated_at_utc": "2026-12-22T14:32:18.046857+00:00",
+  "generated_at_utc": "2026-12-24T10:03:22.298525+00:00",
   "raw_rows": 559353,
   "total_records": 521927,
-  "with_contractor": 132767,
-  "contractor_coverage_pct": 25.44,
+  "with_contractor": 150760,
+  "contractor_coverage_pct": 28.89,
   "duplicate_cups_count": 15861,
   "duplicate_cups_top": [
     {
+      "cup": "J48B25000600005",
+      "count": 5
+    },
+    {
       "cup": "C44E24000090002",
+      "count": 5
+    },
+    {
+      "cup": "H42C23000250002",
       "count": 5
     },
     {
@@ -19,15 +27,23 @@
       "count": 5
     },
     {
-      "cup": "H42C23000250002",
-      "count": 5
-    },
-    {
       "cup": "I49J21000550006",
       "count": 5
     },
     {
+      "cup": "H41J24001510001",
+      "count": 5
+    },
+    {
+      "cup": "D49I23001080008",
+      "count": 5
+    },
+    {
       "cup": "J49I23000820002",
+      "count": 5
+    },
+    {
+      "cup": "I92D25000080005",
       "count": 5
     },
     {
@@ -47,6 +63,10 @@
       "count": 5
     },
     {
+      "cup": "I92D24000040005",
+      "count": 5
+    },
+    {
       "cup": "J48B23000030005",
       "count": 5
     },
@@ -55,7 +75,19 @@
       "count": 5
     },
     {
+      "cup": "J44E25000050002",
+      "count": 5
+    },
+    {
+      "cup": "D44E25000240002",
+      "count": 5
+    },
+    {
       "cup": "F41B21005960005",
+      "count": 5
+    },
+    {
+      "cup": "E42J25000030001",
       "count": 5
     },
     {
@@ -67,43 +99,11 @@
       "count": 5
     },
     {
+      "cup": "J48B25000440005",
+      "count": 5
+    },
+    {
       "cup": "J43E19000090005",
-      "count": 5
-    },
-    {
-      "cup": "J41E17000270005",
-      "count": 5
-    },
-    {
-      "cup": "J47H21000260005",
-      "count": 5
-    },
-    {
-      "cup": "J46H20000030005",
-      "count": 5
-    },
-    {
-      "cup": "J49E18000020005",
-      "count": 5
-    },
-    {
-      "cup": "B45J18000140004",
-      "count": 5
-    },
-    {
-      "cup": "B45J18000150004",
-      "count": 5
-    },
-    {
-      "cup": "H47H20003090002",
-      "count": 5
-    },
-    {
-      "cup": "G43C22000600008",
-      "count": 5
-    },
-    {
-      "cup": "G42H18000510005",
       "count": 5
     }
   ],
@@ -173,6 +173,17 @@
       },
       {
         "branch": "AMBIGUA",
+        "title": "MM S.P.A. SERVIZIO IDRICO",
+        "cup": "J48B25000600005",
+        "region": "LOMBARDIA",
+        "province": "MILANO",
+        "municipality": "MILANO",
+        "value": "50928358.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/J48B25000600005"
+      },
+      {
+        "branch": "AMBIGUA",
         "title": "FONDAZIONE CA' GRANDA OSPEDALE MAGGIORE POLICLINICO DI MILANO",
         "cup": "C44E24000090002",
         "region": "LOMBARDIA",
@@ -184,6 +195,17 @@
       },
       {
         "branch": "AMBIGUA",
+        "title": "MILANO, LIVIGNO, BORMIO",
+        "cup": "H42C23000250002",
+        "region": "LOMBARDIA",
+        "province": "MILANO",
+        "municipality": "MILANO",
+        "value": "33792400.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/H42C23000250002"
+      },
+      {
+        "branch": "AMBIGUA",
         "title": "FONDAZIONE CA' GRANDA OSPEDALE MAGGIORE POLICLINICO DI MILANO",
         "cup": "C44E24000100002",
         "region": "LOMBARDIA",
@@ -192,6 +214,28 @@
         "value": "30422025.0",
         "source": "ANAC",
         "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/C44E24000100002"
+      },
+      {
+        "branch": "AMBIGUA",
+        "title": "PIANO STRAORDINARIO DI MANUTENZIONE DELLE STRADE MUNICIPALI",
+        "cup": "J87H26000260004",
+        "region": "LAZIO",
+        "province": "ROMA",
+        "municipality": "ROMA",
+        "value": "30000000.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/J87H26000260004"
+      },
+      {
+        "branch": "AMBIGUA",
+        "title": "OPERE E IMPIANTI INERENTI ALLA DIFESA DEL SUOLO NEL COMPRENSORIO DI BONIFICA ESERCIZII 2026 - 2027 -2028",
+        "cup": "H87G26000000002",
+        "region": "LAZIO",
+        "province": "ROMA",
+        "municipality": "ROMA",
+        "value": "18900000.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/H87G26000000002"
       },
       {
         "branch": "AMBIGUA",
@@ -225,50 +269,6 @@
         "value": "11590000.0",
         "source": "ANAC",
         "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/I82C23000780001"
-      },
-      {
-        "branch": "AMBIGUA",
-        "title": "COMPLESSO DI ATTIVITA' FINALIZZATE ALL'ADEGUAMENTO ALLA NORMATIVA ANTICENDIO DEGLI EDIFICI DELL'UNIVERSITA' DEGLI STUDI DI ROMA TOR VERGATA",
-        "cup": "E88H23000480005",
-        "region": "LAZIO",
-        "province": "ROMA",
-        "municipality": "ROMA",
-        "value": "10795351.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/E88H23000480005"
-      },
-      {
-        "branch": "AMBIGUA",
-        "title": "GIUBILEO DELLA CHIESA CATTOLICA 2025 - OPERE DI MIGLIORAMENTO DEL DEA DELL'AZIENDA OSPEDALIERO UNIVERSITARIA POLICLINICO UMBERTO I",
-        "cup": "E82C23000160001",
-        "region": "LAZIO",
-        "province": "ROMA",
-        "municipality": "ROMA",
-        "value": "10060120.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/E82C23000160001"
-      },
-      {
-        "branch": "AMBIGUA",
-        "title": "MILANO, LIVIGNO, BORMIO",
-        "cup": "H42C23000250002",
-        "region": "LOMBARDIA",
-        "province": "MILANO",
-        "municipality": "MILANO",
-        "value": "33792400.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/H42C23000250002"
-      },
-      {
-        "branch": "AMBIGUA",
-        "title": "RINNOVO ARMAMENTO NELLA TRATTA ACQUA ACETOSA-MONTE ANTENNE PER UN TRATTO DI CIRCA 3 KM E TRA VIGNANELLO-VITERBO PER UN TRATTO DI CIRCA 8 KM DI BINARIO",
-        "cup": "C77D23000040001",
-        "region": "LAZIO",
-        "province": "ROMA",
-        "municipality": "ROMA",
-        "value": "19000000.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/C77D23000040001"
       }
     ],
     "non_assegnata": [
@@ -285,6 +285,17 @@
       },
       {
         "branch": "NON ASSEGNATA",
+        "title": "SERVIZI DI TPL AUTOMOBILISTICO EXTRAURBANO DELLA REGIONE BASILICATA",
+        "cup": "G40B25000000008",
+        "region": "BASILICATA",
+        "province": "TUTTE",
+        "municipality": "TUTTI",
+        "value": "16670000.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/G40B25000000008"
+      },
+      {
+        "branch": "NON ASSEGNATA",
         "title": "ISTITUTI E AREE TERRITORIALI DELLA RICERCA",
         "cup": "B52F23000020001",
         "region": "TUTTE",
@@ -293,6 +304,61 @@
         "value": "13734927.0",
         "source": "ANAC",
         "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/B52F23000020001"
+      },
+      {
+        "branch": "NON ASSEGNATA",
+        "title": "STAZIONI OVEST E TIRRENICA",
+        "cup": "J91G25000040001",
+        "region": "LAZIO",
+        "province": "TUTTE",
+        "municipality": "TUTTI",
+        "value": "13330000.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/J91G25000040001"
+      },
+      {
+        "branch": "NON ASSEGNATA",
+        "title": "RINNOVO PARCO AUTOBUS AFFERENTE AL PROGRAMMA REGIONALE PR TOSCANA FESR 2021-2027 PER MEZZI AD ALIMENTAZIONE ELETTRICA E HVO DESTINATO PER IL TPL IN AMBITO URBANO E SUBURBANO E METR",
+        "cup": "D50B25000010006",
+        "region": "TOSCANA",
+        "province": "TUTTE",
+        "municipality": "TUTTI",
+        "value": "30500000.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/D50B25000010006"
+      },
+      {
+        "branch": "NON ASSEGNATA",
+        "title": "PROGETTO INTEGRATO DI RIPRISTINO DELLA FUNZIONALITÀ IDRAULICA DEL RETICOLO IDROGRAFICO RICADENTE NEI COMPRENSORI DEL CONSORZIO GENERALE DI BONIFICA DEL BACINO INFERIORE DEL VOLTURN",
+        "cup": "B22B23000420001",
+        "region": "CAMPANIA",
+        "province": "TUTTE",
+        "municipality": "TUTTI",
+        "value": "30000000.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/B22B23000420001"
+      },
+      {
+        "branch": "NON ASSEGNATA",
+        "title": "MANUTENZIONE STRAORDINARIA SISTEMI REGIONALI",
+        "cup": "E71C23000800001",
+        "region": "SARDEGNA",
+        "province": "TUTTE",
+        "municipality": "TUTTI",
+        "value": "15000000.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/E71C23000800001"
+      },
+      {
+        "branch": "NON ASSEGNATA",
+        "title": "MINISTERO DELLE INFRASTRUTTURE E DEI TRASPORTI - DIREZIONE GENERALE PER LA DIGITALIZZAZIONE - DIREZIONE GENERALE PER GLI AFFARI LEGALI, SOCIETARI E I CONTRATTI PUBBLICI.",
+        "cup": "D51C24000120006",
+        "region": "TUTTE",
+        "province": "TUTTE",
+        "municipality": "TUTTI",
+        "value": "8978484.0",
+        "source": "ANAC",
+        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/D51C24000120006"
       },
       {
         "branch": "NON ASSEGNATA",
@@ -315,72 +381,6 @@
         "value": "4600000.0",
         "source": "ANAC",
         "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/I52D23000020005"
-      },
-      {
-        "branch": "NON ASSEGNATA",
-        "title": "ACCORDO QUADRO CON UNICO OPERATORE ECONIMICO PER INTERVENTI DI MANUTENZIONE STRAORDINARIA RELATIVE AD OPERE DI BONIFICA AMIANTO",
-        "cup": "I52D23000080002",
-        "region": "LOMBARDIA",
-        "province": "MILANO",
-        "municipality": "TUTTI",
-        "value": "2830404.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/I52D23000080002"
-      },
-      {
-        "branch": "NON ASSEGNATA",
-        "title": "RINNOVO PARCO AUTOBUS AFFERENTE AL PROGRAMMA REGIONALE PR TOSCANA FESR 2021-2027 PER MEZZI AD ALIMENTAZIONE ELETTRICA E HVO DESTINATO PER IL TPL IN AMBITO URBANO E SUBURBANO E METR",
-        "cup": "D50B25000010006",
-        "region": "TOSCANA",
-        "province": "TUTTE",
-        "municipality": "TUTTI",
-        "value": "30500000.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/D50B25000010006"
-      },
-      {
-        "branch": "NON ASSEGNATA",
-        "title": "MINISTERO DELLE INFRASTRUTTURE E DEI TRASPORTI - DIREZIONE GENERALE PER LA DIGITALIZZAZIONE - DIREZIONE GENERALE PER GLI AFFARI LEGALI, SOCIETARI E I CONTRATTI PUBBLICI.",
-        "cup": "D51C24000120006",
-        "region": "TUTTE",
-        "province": "TUTTE",
-        "municipality": "TUTTI",
-        "value": "8978484.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/D51C24000120006"
-      },
-      {
-        "branch": "NON ASSEGNATA",
-        "title": "REGIONE PIEMONTE",
-        "cup": "J69J21013810001",
-        "region": "PIEMONTE",
-        "province": "TUTTE",
-        "municipality": "TUTTI",
-        "value": "39068420.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/J69J21013810001"
-      },
-      {
-        "branch": "NON ASSEGNATA",
-        "title": "PROGETTO INTEGRATO DI RIPRISTINO DELLA FUNZIONALITÀ IDRAULICA DEL RETICOLO IDROGRAFICO RICADENTE NEI COMPRENSORI DEL CONSORZIO GENERALE DI BONIFICA DEL BACINO INFERIORE DEL VOLTURN",
-        "cup": "B22B23000420001",
-        "region": "CAMPANIA",
-        "province": "TUTTE",
-        "municipality": "TUTTI",
-        "value": "30000000.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/B22B23000420001"
-      },
-      {
-        "branch": "NON ASSEGNATA",
-        "title": "REGIONE PIEMONTE",
-        "cup": "J69J21009330001",
-        "region": "PIEMONTE",
-        "province": "TUTTE",
-        "municipality": "TUTTI",
-        "value": "29213637.0",
-        "source": "ANAC",
-        "source_url": "https://www.opencup.gov.it/portale/progetto/-/cup/J69J21009330001"
       }
     ]
   },
@@ -396,8 +396,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 4978,
-      "contractor_coverage_pct": 31.39
+      "with_contractor": 5544,
+      "contractor_coverage_pct": 34.95
     },
     {
       "branch": "NON ASSEGNATA",
@@ -410,8 +410,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 373,
-      "contractor_coverage_pct": 12.18
+      "with_contractor": 577,
+      "contractor_coverage_pct": 18.84
     },
     {
       "branch": "Catania",
@@ -424,8 +424,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 8709,
-      "contractor_coverage_pct": 18.57
+      "with_contractor": 10040,
+      "contractor_coverage_pct": 21.41
     },
     {
       "branch": "Roma Nomentana",
@@ -438,8 +438,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 7441,
-      "contractor_coverage_pct": 18.3
+      "with_contractor": 8406,
+      "contractor_coverage_pct": 20.67
     },
     {
       "branch": "Napoli",
@@ -452,8 +452,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 6858,
-      "contractor_coverage_pct": 18.09
+      "with_contractor": 7904,
+      "contractor_coverage_pct": 20.84
     },
     {
       "branch": "Bari",
@@ -466,8 +466,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 10918,
-      "contractor_coverage_pct": 30.25
+      "with_contractor": 12132,
+      "contractor_coverage_pct": 33.61
     },
     {
       "branch": "Rimini",
@@ -480,8 +480,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 8082,
-      "contractor_coverage_pct": 23.96
+      "with_contractor": 9131,
+      "contractor_coverage_pct": 27.07
     },
     {
       "branch": "Cosenza",
@@ -494,8 +494,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 6368,
-      "contractor_coverage_pct": 21.6
+      "with_contractor": 7225,
+      "contractor_coverage_pct": 24.51
     },
     {
       "branch": "SALERNO",
@@ -508,8 +508,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 4663,
-      "contractor_coverage_pct": 22.19
+      "with_contractor": 5278,
+      "contractor_coverage_pct": 25.12
     },
     {
       "branch": "Torino",
@@ -522,8 +522,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 5649,
-      "contractor_coverage_pct": 30.05
+      "with_contractor": 6356,
+      "contractor_coverage_pct": 33.81
     },
     {
       "branch": "Udine",
@@ -536,8 +536,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 4533,
-      "contractor_coverage_pct": 27.92
+      "with_contractor": 5147,
+      "contractor_coverage_pct": 31.7
     },
     {
       "branch": "Firenze",
@@ -550,8 +550,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 4457,
-      "contractor_coverage_pct": 31.64
+      "with_contractor": 5057,
+      "contractor_coverage_pct": 35.9
     },
     {
       "branch": "Padova",
@@ -564,8 +564,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 4238,
-      "contractor_coverage_pct": 32.43
+      "with_contractor": 4711,
+      "contractor_coverage_pct": 36.04
     },
     {
       "branch": "Perugia",
@@ -578,8 +578,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2677,
-      "contractor_coverage_pct": 22.05
+      "with_contractor": 2953,
+      "contractor_coverage_pct": 24.33
     },
     {
       "branch": "Sassari",
@@ -592,8 +592,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2873,
-      "contractor_coverage_pct": 24.13
+      "with_contractor": 3439,
+      "contractor_coverage_pct": 28.89
     },
     {
       "branch": "Frosinone",
@@ -606,8 +606,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2318,
-      "contractor_coverage_pct": 19.74
+      "with_contractor": 2688,
+      "contractor_coverage_pct": 22.89
     },
     {
       "branch": "Cagliari",
@@ -620,8 +620,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 3051,
-      "contractor_coverage_pct": 26.49
+      "with_contractor": 3490,
+      "contractor_coverage_pct": 30.3
     },
     {
       "branch": "Brescia",
@@ -634,8 +634,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2838,
-      "contractor_coverage_pct": 27.33
+      "with_contractor": 3276,
+      "contractor_coverage_pct": 31.55
     },
     {
       "branch": "Milano Ovest",
@@ -648,8 +648,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 3000,
-      "contractor_coverage_pct": 30.05
+      "with_contractor": 3346,
+      "contractor_coverage_pct": 33.52
     },
     {
       "branch": "Bologna",
@@ -662,8 +662,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2893,
-      "contractor_coverage_pct": 31.3
+      "with_contractor": 3236,
+      "contractor_coverage_pct": 35.01
     },
     {
       "branch": "Bolzano",
@@ -676,8 +676,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2563,
-      "contractor_coverage_pct": 28.42
+      "with_contractor": 3143,
+      "contractor_coverage_pct": 34.86
     },
     {
       "branch": "Verona",
@@ -690,8 +690,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2485,
-      "contractor_coverage_pct": 29.22
+      "with_contractor": 2802,
+      "contractor_coverage_pct": 32.95
     },
     {
       "branch": "Livorno",
@@ -704,8 +704,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2382,
-      "contractor_coverage_pct": 31.7
+      "with_contractor": 2684,
+      "contractor_coverage_pct": 35.72
     },
     {
       "branch": "Parma",
@@ -718,8 +718,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2168,
-      "contractor_coverage_pct": 29.28
+      "with_contractor": 2444,
+      "contractor_coverage_pct": 33.0
     },
     {
       "branch": "Bergamo",
@@ -732,8 +732,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2103,
-      "contractor_coverage_pct": 28.9
+      "with_contractor": 2367,
+      "contractor_coverage_pct": 32.53
     },
     {
       "branch": "Treviso",
@@ -746,8 +746,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2632,
-      "contractor_coverage_pct": 36.22
+      "with_contractor": 3046,
+      "contractor_coverage_pct": 41.92
     },
     {
       "branch": "Roma Aurelia",
@@ -760,8 +760,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1792,
-      "contractor_coverage_pct": 24.83
+      "with_contractor": 2054,
+      "contractor_coverage_pct": 28.46
     },
     {
       "branch": "Lucca",
@@ -774,8 +774,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2214,
-      "contractor_coverage_pct": 32.1
+      "with_contractor": 2554,
+      "contractor_coverage_pct": 37.03
     },
     {
       "branch": "Milano Nord",
@@ -788,8 +788,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2205,
-      "contractor_coverage_pct": 32.77
+      "with_contractor": 2484,
+      "contractor_coverage_pct": 36.91
     },
     {
       "branch": "Cuneo",
@@ -802,8 +802,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1560,
-      "contractor_coverage_pct": 24.23
+      "with_contractor": 1775,
+      "contractor_coverage_pct": 27.57
     },
     {
       "branch": "Trento",
@@ -816,8 +816,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 2170,
-      "contractor_coverage_pct": 33.91
+      "with_contractor": 2474,
+      "contractor_coverage_pct": 38.66
     },
     {
       "branch": "Milano Sud",
@@ -830,8 +830,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1951,
-      "contractor_coverage_pct": 31.05
+      "with_contractor": 2156,
+      "contractor_coverage_pct": 34.31
     },
     {
       "branch": "Genova",
@@ -844,8 +844,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1908,
-      "contractor_coverage_pct": 32.47
+      "with_contractor": 2140,
+      "contractor_coverage_pct": 36.42
     },
     {
       "branch": "Sassuolo",
@@ -858,8 +858,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1439,
-      "contractor_coverage_pct": 25.16
+      "with_contractor": 1632,
+      "contractor_coverage_pct": 28.54
     },
     {
       "branch": "Venezia",
@@ -872,8 +872,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1809,
-      "contractor_coverage_pct": 36.48
+      "with_contractor": 2028,
+      "contractor_coverage_pct": 40.9
     },
     {
       "branch": "Albenga",
@@ -886,8 +886,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1537,
-      "contractor_coverage_pct": 31.45
+      "with_contractor": 1726,
+      "contractor_coverage_pct": 35.32
     },
     {
       "branch": "Milano Est",
@@ -900,8 +900,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 1188,
-      "contractor_coverage_pct": 31.01
+      "with_contractor": 1339,
+      "contractor_coverage_pct": 34.95
     },
     {
       "branch": "Sondrio",
@@ -914,8 +914,8 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 927,
-      "contractor_coverage_pct": 31.12
+      "with_contractor": 1058,
+      "contractor_coverage_pct": 35.52
     },
     {
       "branch": "Lecco",
@@ -928,43 +928,43 @@
       "missing_project_value": 0,
       "missing_source_url": 0,
       "missing_cup": 0,
-      "with_contractor": 817,
-      "contractor_coverage_pct": 28.34
+      "with_contractor": 918,
+      "contractor_coverage_pct": 31.84
     }
   ],
   "shards": [
     {
       "file": "Bari_part_001.json",
       "branch": "Bari_part_001",
-      "records": 31688,
+      "records": 29721,
       "mb": 44.97,
       "status": "ok"
     },
     {
       "file": "Catania_part_001.json",
       "branch": "Catania_part_001",
-      "records": 31929,
+      "records": 30271,
       "mb": 44.97,
       "status": "ok"
     },
     {
       "file": "Napoli_part_001.json",
       "branch": "Napoli_part_001",
-      "records": 31780,
+      "records": 30495,
       "mb": 44.97,
       "status": "ok"
     },
     {
       "file": "Rimini_part_001.json",
       "branch": "Rimini_part_001",
-      "records": 33197,
+      "records": 31525,
       "mb": 44.97,
       "status": "ok"
     },
     {
       "file": "Roma_Nomentana_part_001.json",
       "branch": "Roma_Nomentana_part_001",
-      "records": 31614,
+      "records": 29466,
       "mb": 44.97,
       "status": "ok"
     },
@@ -972,273 +972,273 @@
       "file": "Cosenza.json",
       "branch": "Cosenza",
       "records": 29482,
-      "mb": 41.05,
+      "mb": 42.54,
       "status": "ok"
     },
     {
       "file": "SALERNO.json",
       "branch": "SALERNO",
       "records": 21015,
-      "mb": 29.11,
+      "mb": 30.27,
       "status": "ok"
     },
     {
       "file": "Roma_Aurelia.json",
       "branch": "Roma_Aurelia",
       "records": 19765,
-      "mb": 28.56,
+      "mb": 29.91,
       "status": "ok"
     },
     {
       "file": "Roma_Nomentana_part_002.json",
       "branch": "Roma_Nomentana_part_002",
-      "records": 21599,
-      "mb": 27.17,
+      "records": 23747,
+      "mb": 29.79,
       "status": "ok"
     },
     {
       "file": "Torino.json",
       "branch": "Torino",
       "records": 19259,
-      "mb": 26.78,
+      "mb": 28.15,
       "status": "ok"
     },
     {
       "file": "AMBIGUA.json",
       "branch": "AMBIGUA",
       "records": 15861,
-      "mb": 23.93,
+      "mb": 25.25,
       "status": "ok"
     },
     {
       "file": "Udine.json",
       "branch": "Udine",
       "records": 16237,
-      "mb": 22.5,
+      "mb": 23.52,
       "status": "ok"
     },
     {
       "file": "Firenze.json",
       "branch": "Firenze",
       "records": 14086,
-      "mb": 20.11,
+      "mb": 21.19,
+      "status": "ok"
+    },
+    {
+      "file": "Catania_part_002.json",
+      "branch": "Catania_part_002",
+      "records": 16627,
+      "mb": 21.09,
       "status": "ok"
     },
     {
       "file": "Milano_Ovest.json",
       "branch": "Milano_Ovest",
       "records": 12835,
-      "mb": 19.01,
-      "status": "ok"
-    },
-    {
-      "file": "Catania_part_002.json",
-      "branch": "Catania_part_002",
-      "records": 14969,
-      "mb": 18.92,
+      "mb": 20.05,
       "status": "ok"
     },
     {
       "file": "Padova.json",
       "branch": "Padova",
       "records": 13070,
-      "mb": 18.5,
+      "mb": 19.45,
       "status": "ok"
     },
     {
       "file": "Sassari.json",
       "branch": "Sassari",
       "records": 11904,
-      "mb": 16.36,
+      "mb": 17.14,
       "status": "ok"
     },
     {
       "file": "Frosinone.json",
       "branch": "Frosinone",
       "records": 11744,
-      "mb": 16.27,
+      "mb": 16.87,
       "status": "ok"
     },
     {
       "file": "Cagliari.json",
       "branch": "Cagliari",
       "records": 11519,
-      "mb": 16.13,
+      "mb": 16.83,
       "status": "ok"
     },
     {
       "file": "Perugia.json",
       "branch": "Perugia",
       "records": 12139,
-      "mb": 15.74,
-      "status": "ok"
-    },
-    {
-      "file": "Brescia.json",
-      "branch": "Brescia",
-      "records": 10385,
-      "mb": 14.55,
+      "mb": 16.32,
       "status": "ok"
     },
     {
       "file": "Milano_Nord.json",
       "branch": "Milano_Nord",
       "records": 9581,
-      "mb": 14.45,
+      "mb": 15.33,
+      "status": "ok"
+    },
+    {
+      "file": "Brescia.json",
+      "branch": "Brescia",
+      "records": 10385,
+      "mb": 15.26,
       "status": "ok"
     },
     {
       "file": "Milano_Sud.json",
       "branch": "Milano_Sud",
       "records": 9598,
-      "mb": 14.31,
+      "mb": 15.15,
       "status": "ok"
     },
     {
       "file": "Bologna.json",
       "branch": "Bologna",
       "records": 9244,
-      "mb": 13.12,
+      "mb": 13.86,
       "status": "ok"
     },
     {
       "file": "Bolzano.json",
       "branch": "Bolzano",
       "records": 9017,
-      "mb": 12.52,
+      "mb": 13.27,
       "status": "ok"
     },
     {
       "file": "Verona.json",
       "branch": "Verona",
       "records": 8504,
-      "mb": 12.07,
-      "status": "ok"
-    },
-    {
-      "file": "Livorno.json",
-      "branch": "Livorno",
-      "records": 7514,
-      "mb": 10.64,
+      "mb": 12.67,
       "status": "ok"
     },
     {
       "file": "Parma.json",
       "branch": "Parma",
       "records": 7405,
-      "mb": 10.59,
+      "mb": 11.21,
+      "status": "ok"
+    },
+    {
+      "file": "Livorno.json",
+      "branch": "Livorno",
+      "records": 7514,
+      "mb": 11.2,
       "status": "ok"
     },
     {
       "file": "Treviso.json",
       "branch": "Treviso",
       "records": 7267,
-      "mb": 10.37,
+      "mb": 11.03,
       "status": "ok"
     },
     {
       "file": "Milano_Est.json",
       "branch": "Milano_Est",
       "records": 6683,
-      "mb": 10.29,
+      "mb": 10.93,
       "status": "ok"
     },
     {
       "file": "Bergamo.json",
       "branch": "Bergamo",
       "records": 7276,
-      "mb": 10.14,
+      "mb": 10.59,
       "status": "ok"
     },
     {
       "file": "Lucca.json",
       "branch": "Lucca",
       "records": 6897,
-      "mb": 9.75,
+      "mb": 10.29,
       "status": "ok"
     },
     {
       "file": "Trento.json",
       "branch": "Trento",
       "records": 6399,
-      "mb": 9.25,
+      "mb": 9.83,
+      "status": "ok"
+    },
+    {
+      "file": "Napoli_part_002.json",
+      "branch": "Napoli_part_002",
+      "records": 7423,
+      "mb": 9.58,
       "status": "ok"
     },
     {
       "file": "Cuneo.json",
       "branch": "Cuneo",
       "records": 6437,
-      "mb": 8.82,
+      "mb": 9.18,
       "status": "ok"
     },
     {
       "file": "Genova.json",
       "branch": "Genova",
       "records": 5876,
-      "mb": 8.29,
-      "status": "ok"
-    },
-    {
-      "file": "Napoli_part_002.json",
-      "branch": "Napoli_part_002",
-      "records": 6138,
-      "mb": 7.89,
+      "mb": 8.73,
       "status": "ok"
     },
     {
       "file": "Sassuolo.json",
       "branch": "Sassuolo",
       "records": 5719,
-      "mb": 7.75,
+      "mb": 8.21,
+      "status": "ok"
+    },
+    {
+      "file": "Bari_part_002.json",
+      "branch": "Bari_part_002",
+      "records": 6377,
+      "mb": 7.9,
       "status": "ok"
     },
     {
       "file": "Venezia.json",
       "branch": "Venezia",
       "records": 4959,
-      "mb": 7.07,
+      "mb": 7.51,
       "status": "ok"
     },
     {
       "file": "Albenga.json",
       "branch": "Albenga",
       "records": 4887,
-      "mb": 6.83,
-      "status": "ok"
-    },
-    {
-      "file": "Bari_part_002.json",
-      "branch": "Bari_part_002",
-      "records": 4410,
-      "mb": 5.47,
+      "mb": 7.17,
       "status": "ok"
     },
     {
       "file": "NON_ASSEGNATA.json",
       "branch": "NON_ASSEGNATA",
       "records": 3063,
-      "mb": 4.28,
+      "mb": 4.57,
       "status": "ok"
     },
     {
       "file": "Sondrio.json",
       "branch": "Sondrio",
       "records": 2979,
-      "mb": 4.1,
+      "mb": 4.31,
       "status": "ok"
     },
     {
       "file": "Lecco.json",
       "branch": "Lecco",
       "records": 2883,
-      "mb": 4.02,
+      "mb": 4.2,
       "status": "ok"
     },
     {
       "file": "Rimini_part_002.json",
       "branch": "Rimini_part_002",
-      "records": 540,
-      "mb": 0.7,
+      "records": 2212,
+      "mb": 2.82,
       "status": "ok"
     }
   ],

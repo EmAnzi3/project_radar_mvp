@@ -1,132 +1,132 @@
 {
-  "generated_at_utc": "2026-12-22T14:32:09.352600+00:00",
+  "generated_at_utc": "2026-12-24T10:03:14.708959+00:00",
   "total_records": 521927,
   "total_branches": 39,
-  "total_with_contractor": 145345,
-  "total_without_contractor": 376582,
-  "national_coverage_pct": 27.8,
-  "total_value_eur": 9350125725520.0,
-  "avg_project_value_eur": 17914623.55,
+  "total_with_contractor": 150760,
+  "total_without_contractor": 371167,
+  "national_coverage_pct": 28.9,
+  "total_value_eur": 817217274580.0,
+  "avg_project_value_eur": 1565769.3,
   "top_branches_by_count": [
     {
       "branch": "Roma Nomentana",
       "slug": "Roma_Nomentana",
       "count": 53213,
-      "with_contractor": 10964,
-      "without_contractor": 42249,
-      "coverage_pct": 20.6,
-      "total_value_eur": 813386299610.0,
-      "avg_value_eur": 15285480.98
+      "with_contractor": 12362,
+      "without_contractor": 40851,
+      "coverage_pct": 23.2,
+      "total_value_eur": 81338629961.0,
+      "avg_value_eur": 1528548.1
     },
     {
       "branch": "Catania",
       "slug": "Catania",
       "count": 46898,
-      "with_contractor": 8709,
-      "without_contractor": 38189,
-      "coverage_pct": 18.6,
-      "total_value_eur": 844271446940.0,
-      "avg_value_eur": 18002291.08
+      "with_contractor": 10040,
+      "without_contractor": 36858,
+      "coverage_pct": 21.4,
+      "total_value_eur": 84427144694.0,
+      "avg_value_eur": 1800229.11
     },
     {
       "branch": "Napoli",
       "slug": "Napoli",
       "count": 37918,
-      "with_contractor": 6858,
-      "without_contractor": 31060,
-      "coverage_pct": 18.1,
-      "total_value_eur": 809132569830.0,
-      "avg_value_eur": 21339009.7
+      "with_contractor": 7904,
+      "without_contractor": 30014,
+      "coverage_pct": 20.8,
+      "total_value_eur": 80913256983.0,
+      "avg_value_eur": 2133900.97
     },
     {
       "branch": "Bari",
       "slug": "Bari",
       "count": 36098,
-      "with_contractor": 10918,
-      "without_contractor": 25180,
-      "coverage_pct": 30.2,
-      "total_value_eur": 618371843410.0,
-      "avg_value_eur": 17130363.0
+      "with_contractor": 12132,
+      "without_contractor": 23966,
+      "coverage_pct": 33.6,
+      "total_value_eur": 61837184341.0,
+      "avg_value_eur": 1713036.3
     },
     {
       "branch": "Rimini",
       "slug": "Rimini",
       "count": 33737,
-      "with_contractor": 8082,
-      "without_contractor": 25655,
-      "coverage_pct": 24.0,
-      "total_value_eur": 435422375730.0,
-      "avg_value_eur": 12906375.07
+      "with_contractor": 9131,
+      "without_contractor": 24606,
+      "coverage_pct": 27.1,
+      "total_value_eur": 43542237573.0,
+      "avg_value_eur": 1290637.51
     },
     {
       "branch": "Cosenza",
       "slug": "Cosenza",
       "count": 29482,
-      "with_contractor": 6368,
-      "without_contractor": 23114,
-      "coverage_pct": 21.6,
-      "total_value_eur": 427898693070.0,
-      "avg_value_eur": 14513896.38
+      "with_contractor": 7225,
+      "without_contractor": 22257,
+      "coverage_pct": 24.5,
+      "total_value_eur": 42789869307.0,
+      "avg_value_eur": 1451389.64
     },
     {
       "branch": "SALERNO",
       "slug": "SALERNO",
       "count": 21015,
-      "with_contractor": 4663,
-      "without_contractor": 16352,
-      "coverage_pct": 22.2,
-      "total_value_eur": 390261885610.0,
-      "avg_value_eur": 18570634.58
+      "with_contractor": 5278,
+      "without_contractor": 15737,
+      "coverage_pct": 25.1,
+      "total_value_eur": 39026188561.0,
+      "avg_value_eur": 1857063.46
     },
     {
       "branch": "Roma Aurelia",
       "slug": "Roma_Aurelia",
       "count": 19765,
-      "with_contractor": 5315,
-      "without_contractor": 14450,
-      "coverage_pct": 26.9,
-      "total_value_eur": 368329657120.0,
-      "avg_value_eur": 18635449.39
+      "with_contractor": 6010,
+      "without_contractor": 13755,
+      "coverage_pct": 30.4,
+      "total_value_eur": 36832965712.0,
+      "avg_value_eur": 1863544.94
     },
     {
       "branch": "Torino",
       "slug": "Torino",
       "count": 19259,
-      "with_contractor": 5793,
-      "without_contractor": 13466,
-      "coverage_pct": 30.1,
-      "total_value_eur": 292507479090.0,
-      "avg_value_eur": 15188092.79
+      "with_contractor": 6514,
+      "without_contractor": 12745,
+      "coverage_pct": 33.8,
+      "total_value_eur": 29250747909.0,
+      "avg_value_eur": 1518809.28
     },
     {
       "branch": "Udine",
       "slug": "Udine",
       "count": 16237,
-      "with_contractor": 4533,
-      "without_contractor": 11704,
-      "coverage_pct": 27.9,
-      "total_value_eur": 207854085930.0,
-      "avg_value_eur": 12801261.68
+      "with_contractor": 5147,
+      "without_contractor": 11090,
+      "coverage_pct": 31.7,
+      "total_value_eur": 20785408593.0,
+      "avg_value_eur": 1280126.17
     },
     {
       "branch": "AMBIGUA",
       "slug": "AMBIGUA",
       "count": 15861,
-      "with_contractor": 4978,
-      "without_contractor": 10883,
-      "coverage_pct": 31.4,
-      "total_value_eur": 440884766420.0,
-      "avg_value_eur": 27796782.45
+      "with_contractor": 5544,
+      "without_contractor": 10317,
+      "coverage_pct": 35.0,
+      "total_value_eur": 44088476642.0,
+      "avg_value_eur": 2779678.24
     },
     {
       "branch": "Firenze",
       "slug": "Firenze",
       "count": 14086,
-      "with_contractor": 4457,
-      "without_contractor": 9629,
-      "coverage_pct": 31.6,
-      "total_value_eur": 208723403080.0,
-      "avg_value_eur": 14817790.93
+      "with_contractor": 5057,
+      "without_contractor": 9029,
+      "coverage_pct": 35.9,
+      "total_value_eur": 20872340308.0,
+      "avg_value_eur": 1481779.09
     }
   ],
   "top_branches_by_value": [
@@ -134,319 +134,319 @@
       "branch": "Catania",
       "slug": "Catania",
       "count": 46898,
-      "with_contractor": 8709,
-      "without_contractor": 38189,
-      "coverage_pct": 18.6,
-      "total_value_eur": 844271446940.0,
-      "avg_value_eur": 18002291.08
+      "with_contractor": 10040,
+      "without_contractor": 36858,
+      "coverage_pct": 21.4,
+      "total_value_eur": 84427144694.0,
+      "avg_value_eur": 1800229.11
     },
     {
       "branch": "Roma Nomentana",
       "slug": "Roma_Nomentana",
       "count": 53213,
-      "with_contractor": 10964,
-      "without_contractor": 42249,
-      "coverage_pct": 20.6,
-      "total_value_eur": 813386299610.0,
-      "avg_value_eur": 15285480.98
+      "with_contractor": 12362,
+      "without_contractor": 40851,
+      "coverage_pct": 23.2,
+      "total_value_eur": 81338629961.0,
+      "avg_value_eur": 1528548.1
     },
     {
       "branch": "Napoli",
       "slug": "Napoli",
       "count": 37918,
-      "with_contractor": 6858,
-      "without_contractor": 31060,
-      "coverage_pct": 18.1,
-      "total_value_eur": 809132569830.0,
-      "avg_value_eur": 21339009.7
+      "with_contractor": 7904,
+      "without_contractor": 30014,
+      "coverage_pct": 20.8,
+      "total_value_eur": 80913256983.0,
+      "avg_value_eur": 2133900.97
     },
     {
       "branch": "Bari",
       "slug": "Bari",
       "count": 36098,
-      "with_contractor": 10918,
-      "without_contractor": 25180,
-      "coverage_pct": 30.2,
-      "total_value_eur": 618371843410.0,
-      "avg_value_eur": 17130363.0
+      "with_contractor": 12132,
+      "without_contractor": 23966,
+      "coverage_pct": 33.6,
+      "total_value_eur": 61837184341.0,
+      "avg_value_eur": 1713036.3
     },
     {
       "branch": "AMBIGUA",
       "slug": "AMBIGUA",
       "count": 15861,
-      "with_contractor": 4978,
-      "without_contractor": 10883,
-      "coverage_pct": 31.4,
-      "total_value_eur": 440884766420.0,
-      "avg_value_eur": 27796782.45
+      "with_contractor": 5544,
+      "without_contractor": 10317,
+      "coverage_pct": 35.0,
+      "total_value_eur": 44088476642.0,
+      "avg_value_eur": 2779678.24
     },
     {
       "branch": "Rimini",
       "slug": "Rimini",
       "count": 33737,
-      "with_contractor": 8082,
-      "without_contractor": 25655,
-      "coverage_pct": 24.0,
-      "total_value_eur": 435422375730.0,
-      "avg_value_eur": 12906375.07
+      "with_contractor": 9131,
+      "without_contractor": 24606,
+      "coverage_pct": 27.1,
+      "total_value_eur": 43542237573.0,
+      "avg_value_eur": 1290637.51
     },
     {
       "branch": "Cosenza",
       "slug": "Cosenza",
       "count": 29482,
-      "with_contractor": 6368,
-      "without_contractor": 23114,
-      "coverage_pct": 21.6,
-      "total_value_eur": 427898693070.0,
-      "avg_value_eur": 14513896.38
+      "with_contractor": 7225,
+      "without_contractor": 22257,
+      "coverage_pct": 24.5,
+      "total_value_eur": 42789869307.0,
+      "avg_value_eur": 1451389.64
     },
     {
       "branch": "SALERNO",
       "slug": "SALERNO",
       "count": 21015,
-      "with_contractor": 4663,
-      "without_contractor": 16352,
-      "coverage_pct": 22.2,
-      "total_value_eur": 390261885610.0,
-      "avg_value_eur": 18570634.58
+      "with_contractor": 5278,
+      "without_contractor": 15737,
+      "coverage_pct": 25.1,
+      "total_value_eur": 39026188561.0,
+      "avg_value_eur": 1857063.46
     },
     {
       "branch": "Roma Aurelia",
       "slug": "Roma_Aurelia",
       "count": 19765,
-      "with_contractor": 5315,
-      "without_contractor": 14450,
-      "coverage_pct": 26.9,
-      "total_value_eur": 368329657120.0,
-      "avg_value_eur": 18635449.39
+      "with_contractor": 6010,
+      "without_contractor": 13755,
+      "coverage_pct": 30.4,
+      "total_value_eur": 36832965712.0,
+      "avg_value_eur": 1863544.94
     },
     {
       "branch": "Torino",
       "slug": "Torino",
       "count": 19259,
-      "with_contractor": 5793,
-      "without_contractor": 13466,
-      "coverage_pct": 30.1,
-      "total_value_eur": 292507479090.0,
-      "avg_value_eur": 15188092.79
+      "with_contractor": 6514,
+      "without_contractor": 12745,
+      "coverage_pct": 33.8,
+      "total_value_eur": 29250747909.0,
+      "avg_value_eur": 1518809.28
     },
     {
       "branch": "Milano Ovest",
       "slug": "Milano_Ovest",
       "count": 12835,
-      "with_contractor": 4311,
-      "without_contractor": 8524,
-      "coverage_pct": 33.6,
-      "total_value_eur": 282493040300.0,
-      "avg_value_eur": 22009586.31
+      "with_contractor": 4776,
+      "without_contractor": 8059,
+      "coverage_pct": 37.2,
+      "total_value_eur": 28249304030.0,
+      "avg_value_eur": 2200958.63
     },
     {
       "branch": "Milano Nord",
       "slug": "Milano_Nord",
       "count": 9581,
-      "with_contractor": 3516,
-      "without_contractor": 6065,
-      "coverage_pct": 36.7,
-      "total_value_eur": 246752110460.0,
-      "avg_value_eur": 25754316.93
+      "with_contractor": 3914,
+      "without_contractor": 5667,
+      "coverage_pct": 40.9,
+      "total_value_eur": 24675211046.0,
+      "avg_value_eur": 2575431.69
     }
   ],
   "top_branches_by_coverage": [
     {
+      "branch": "Treviso",
+      "slug": "Treviso",
+      "count": 7267,
+      "with_contractor": 3046,
+      "without_contractor": 4221,
+      "coverage_pct": 41.9,
+      "total_value_eur": 9780905918.0,
+      "avg_value_eur": 1345934.49
+    },
+    {
       "branch": "Milano Est",
       "slug": "Milano_Est",
       "count": 6683,
-      "with_contractor": 2499,
-      "without_contractor": 4184,
-      "coverage_pct": 37.4,
-      "total_value_eur": 207991401730.0,
-      "avg_value_eur": 31122460.23
+      "with_contractor": 2769,
+      "without_contractor": 3914,
+      "coverage_pct": 41.4,
+      "total_value_eur": 20799140173.0,
+      "avg_value_eur": 3112246.02
     },
     {
       "branch": "Milano Nord",
       "slug": "Milano_Nord",
       "count": 9581,
-      "with_contractor": 3516,
-      "without_contractor": 6065,
-      "coverage_pct": 36.7,
-      "total_value_eur": 246752110460.0,
-      "avg_value_eur": 25754316.93
+      "with_contractor": 3914,
+      "without_contractor": 5667,
+      "coverage_pct": 40.9,
+      "total_value_eur": 24675211046.0,
+      "avg_value_eur": 2575431.69
     },
     {
       "branch": "Venezia",
       "slug": "Venezia",
       "count": 4959,
-      "with_contractor": 1809,
-      "without_contractor": 3150,
-      "coverage_pct": 36.5,
-      "total_value_eur": 111695176990.0,
-      "avg_value_eur": 22523729.98
-    },
-    {
-      "branch": "Treviso",
-      "slug": "Treviso",
-      "count": 7267,
-      "with_contractor": 2632,
-      "without_contractor": 4635,
-      "coverage_pct": 36.2,
-      "total_value_eur": 97809059180.0,
-      "avg_value_eur": 13459344.87
+      "with_contractor": 2028,
+      "without_contractor": 2931,
+      "coverage_pct": 40.9,
+      "total_value_eur": 11169517699.0,
+      "avg_value_eur": 2252373.0
     },
     {
       "branch": "Milano Sud",
       "slug": "Milano_Sud",
       "count": 9598,
-      "with_contractor": 3406,
-      "without_contractor": 6192,
-      "coverage_pct": 35.5,
-      "total_value_eur": 243620833630.0,
-      "avg_value_eur": 25382458.18
+      "with_contractor": 3744,
+      "without_contractor": 5854,
+      "coverage_pct": 39.0,
+      "total_value_eur": 24362083363.0,
+      "avg_value_eur": 2538245.82
     },
     {
       "branch": "Trento",
       "slug": "Trento",
       "count": 6399,
-      "with_contractor": 2170,
-      "without_contractor": 4229,
-      "coverage_pct": 33.9,
-      "total_value_eur": 114472274400.0,
-      "avg_value_eur": 17889088.05
+      "with_contractor": 2474,
+      "without_contractor": 3925,
+      "coverage_pct": 38.7,
+      "total_value_eur": 11447227440.0,
+      "avg_value_eur": 1788908.8
     },
     {
       "branch": "Milano Ovest",
       "slug": "Milano_Ovest",
       "count": 12835,
-      "with_contractor": 4311,
-      "without_contractor": 8524,
-      "coverage_pct": 33.6,
-      "total_value_eur": 282493040300.0,
-      "avg_value_eur": 22009586.31
-    },
-    {
-      "branch": "Genova",
-      "slug": "Genova",
-      "count": 5876,
-      "with_contractor": 1908,
-      "without_contractor": 3968,
-      "coverage_pct": 32.5,
-      "total_value_eur": 93614230900.0,
-      "avg_value_eur": 15931625.41
-    },
-    {
-      "branch": "Padova",
-      "slug": "Padova",
-      "count": 13070,
-      "with_contractor": 4238,
-      "without_contractor": 8832,
-      "coverage_pct": 32.4,
-      "total_value_eur": 162103677730.0,
-      "avg_value_eur": 12402729.74
+      "with_contractor": 4776,
+      "without_contractor": 8059,
+      "coverage_pct": 37.2,
+      "total_value_eur": 28249304030.0,
+      "avg_value_eur": 2200958.63
     },
     {
       "branch": "Lucca",
       "slug": "Lucca",
       "count": 6897,
-      "with_contractor": 2214,
-      "without_contractor": 4683,
-      "coverage_pct": 32.1,
-      "total_value_eur": 101981212960.0,
-      "avg_value_eur": 14786314.77
+      "with_contractor": 2554,
+      "without_contractor": 4343,
+      "coverage_pct": 37.0,
+      "total_value_eur": 10198121296.0,
+      "avg_value_eur": 1478631.48
     },
     {
-      "branch": "Livorno",
-      "slug": "Livorno",
-      "count": 7514,
-      "with_contractor": 2382,
-      "without_contractor": 5132,
-      "coverage_pct": 31.7,
-      "total_value_eur": 109167313840.0,
-      "avg_value_eur": 14528521.94
+      "branch": "Genova",
+      "slug": "Genova",
+      "count": 5876,
+      "with_contractor": 2140,
+      "without_contractor": 3736,
+      "coverage_pct": 36.4,
+      "total_value_eur": 9361423090.0,
+      "avg_value_eur": 1593162.54
+    },
+    {
+      "branch": "Padova",
+      "slug": "Padova",
+      "count": 13070,
+      "with_contractor": 4711,
+      "without_contractor": 8359,
+      "coverage_pct": 36.0,
+      "total_value_eur": 16210367773.0,
+      "avg_value_eur": 1240272.97
     },
     {
       "branch": "Firenze",
       "slug": "Firenze",
       "count": 14086,
-      "with_contractor": 4457,
-      "without_contractor": 9629,
-      "coverage_pct": 31.6,
-      "total_value_eur": 208723403080.0,
-      "avg_value_eur": 14817790.93
+      "with_contractor": 5057,
+      "without_contractor": 9029,
+      "coverage_pct": 35.9,
+      "total_value_eur": 20872340308.0,
+      "avg_value_eur": 1481779.09
+    },
+    {
+      "branch": "Livorno",
+      "slug": "Livorno",
+      "count": 7514,
+      "with_contractor": 2684,
+      "without_contractor": 4830,
+      "coverage_pct": 35.7,
+      "total_value_eur": 10916731384.0,
+      "avg_value_eur": 1452852.19
     }
   ],
   "areas": [
     {
       "area": "Nord-Ovest",
-      "count": 107448,
-      "with_contractor": 34224,
-      "without_contractor": 73224,
-      "total_value_eur": 2056260235940.0,
-      "coverage_pct": 31.9,
-      "avg_value_eur": 19137259.29
+      "count": 95116,
+      "with_contractor": 32282,
+      "without_contractor": 62834,
+      "total_value_eur": 143712529740.0,
+      "coverage_pct": 33.9,
+      "avg_value_eur": 1510918.56
     },
     {
       "area": "Nord-Est",
       "count": 62472,
-      "with_contractor": 19620,
-      "without_contractor": 42852,
-      "total_value_eur": 920500307100.0,
-      "coverage_pct": 31.4,
-      "avg_value_eur": 14734606.02
+      "with_contractor": 22442,
+      "without_contractor": 40030,
+      "total_value_eur": 92050030710.0,
+      "coverage_pct": 35.9,
+      "avg_value_eur": 1473460.6
     },
     {
       "area": "Centro",
       "count": 118768,
-      "with_contractor": 31692,
-      "without_contractor": 87076,
-      "total_value_eur": 1634883557980.0,
-      "coverage_pct": 26.7,
-      "avg_value_eur": 13765353.95
+      "with_contractor": 36007,
+      "without_contractor": 82761,
+      "total_value_eur": 163488355798.0,
+      "coverage_pct": 30.3,
+      "avg_value_eur": 1376535.4
     },
     {
       "area": "Sud",
-      "count": 269122,
-      "with_contractor": 59759,
-      "without_contractor": 209363,
-      "total_value_eur": 4711726273290.0,
-      "coverage_pct": 22.2,
-      "avg_value_eur": 17507770.73
+      "count": 244028,
+      "with_contractor": 59818,
+      "without_contractor": 184210,
+      "total_value_eur": 415290823211.0,
+      "coverage_pct": 24.5,
+      "avg_value_eur": 1701816.28
     }
   ],
   "segments": [
     {
       "name": "Edilizia",
-      "count": 339082
+      "count": 311556
     },
     {
       "name": "Lavori pubblici strade",
-      "count": 116329
+      "count": 110199
     },
     {
       "name": "Impiantisti sottoservizi",
-      "count": 85823
+      "count": 83049
     },
     {
       "name": "Completamento e finitura edifici",
-      "count": 9201
+      "count": 8697
     },
     {
       "name": "Impiantisti",
-      "count": 3675
-    },
-    {
-      "name": "Industria",
-      "count": 2243
+      "count": 3505
     },
     {
       "name": "Altro",
-      "count": 2059
+      "count": 2035
+    },
+    {
+      "name": "Industria",
+      "count": 1989
     },
     {
       "name": "Demolizioni",
-      "count": 412
+      "count": 392
     },
     {
       "name": "Verde",
-      "count": 291
+      "count": 281
     },
     {
       "name": "Agricoltura / silvicoltura",
@@ -455,20 +455,20 @@
   ],
   "regions": [
     {
-      "name": "LAZIO",
-      "count": 66451
-    },
-    {
-      "name": "LOMBARDIA",
-      "count": 63433
-    },
-    {
       "name": "CAMPANIA",
       "count": 52334
     },
     {
+      "name": "LOMBARDIA",
+      "count": 52025
+    },
+    {
       "name": "SICILIA",
       "count": 46898
+    },
+    {
+      "name": "LAZIO",
+      "count": 41357
     },
     {
       "name": "EMILIA-ROMAGNA",
@@ -479,12 +479,12 @@
       "count": 30983
     },
     {
-      "name": "PIEMONTE",
-      "count": 30044
-    },
-    {
       "name": "CALABRIA",
       "count": 29482
+    },
+    {
+      "name": "PIEMONTE",
+      "count": 29120
     },
     {
       "name": "PUGLIA",
