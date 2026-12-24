@@ -1,5 +1,11 @@
 # Current State
 
+### Dati per filiale — formato compatto 2026-12-24
+
+I file in `docs/data/branches` omettono i campi vuoti o ricavabili da altri. Le regole sono in `scripts/shard_codec.py` e, per la pagina di ricerca, in `docs/shard_codec.js`: **vanno modificate sempre insieme** (il test `tests/test_shard_codec.py` le confronta). Per leggere o scrivere questi file usare `read_json` e `write_json`, mai `json.loads` diretto. Un campo nuovo non previsto viene conservato com'è.
+
+La conversione avviene da sola alla prima esecuzione di un workflow che rigenera i file ("Refresh ANAC only" è il più rapido). Verifica: 559.353 record ricostruiti in modo identico, stesso ordine e stessa pagina di ricerca. Alleggerisce il sito, non lo storico Git già accumulato.
+
 ### ANAC — aggiornamenti mensili 2026-12-24
 
 La release `anac-raw-2026` deve contenere `cup.zip`, i due file completi e **tutti** gli aggiornamenti mensili successivi, con il nome originale ANAC (`AAAAMMGG-aggiudicatari_csv.zip`, `AAAAMMGG-aggiudicazioni_csv.zip`). `scripts/anac_sources.py` li unisce; `scripts/check_anac_sources.py` ferma i workflow se la distanza dal file CUP supera 45 giorni o manca un mese, e segnala i file con poche righe. Con un nuovo file completo gli aggiornamenti precedenti vengono ignorati da soli.

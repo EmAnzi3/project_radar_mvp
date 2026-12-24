@@ -951,6 +951,7 @@
     </section>
   </main>
 
+<script src="shard_codec.js"></script>
 <script>
 let records = [];
 let branchTerritory = {};
@@ -2133,6 +2134,7 @@ let currentShardEntry = null;
 let indexOnlyMode = false;
 
 function normalizeLoadedProjects(data) {
+  data = ShardCodec.decodeContainer(data);
   if (Array.isArray(data)) return data;
   if (data && Array.isArray(data.projects)) return data.projects;
   if (data && Array.isArray(data.records)) return data.records;

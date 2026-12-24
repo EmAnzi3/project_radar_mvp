@@ -3,6 +3,8 @@ import csv
 import json
 import re
 
+from shard_codec import read_json
+
 ROOT = Path(".")
 OUT = ROOT / "reports" / "master_projects.json"
 BRANCH_MAP = ROOT / "config" / "municipality_to_branch.csv"
@@ -1411,7 +1413,7 @@ def load_shard_rows(path):
         print(f"[SKIP] shard mancante: {path}")
         return []
 
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
 
     if isinstance(data, list):
         rows = data

@@ -7,6 +7,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from shard_codec import read_json
+
 ROOT = Path(".")
 ANAC_CUP_ZIP = ROOT / "data" / "raw" / "anac" / "cup.zip"
 
@@ -51,7 +53,7 @@ def find_cup_field(fields):
 
 
 def load_json_rows(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
 
     if isinstance(data, list):
         return data

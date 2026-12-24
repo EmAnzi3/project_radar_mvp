@@ -159,6 +159,9 @@ jobs:
           from collections import Counter
           from pathlib import Path
 
+          sys.path.insert(0, "scripts")
+          from shard_codec import read_json
+
           manifest_path = Path("docs/data/update_manifest.json")
           branch_dir = Path("docs/data/branches")
 
@@ -189,7 +192,7 @@ jobs:
               if path.name == "index.json":
                   continue
 
-              payload = json.loads(path.read_text(encoding="utf-8"))
+              payload = read_json(path)
 
               if isinstance(payload, list):
                   rows = payload

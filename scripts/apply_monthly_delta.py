@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from anac_sources import ANAC_UNKNOWN_NAME, UNKNOWN_NAME, UNKNOWN_TAX
+from shard_codec import read_json as load_json, write_json
 
 
 CHANGE_FIELDS = {
@@ -40,17 +41,6 @@ def clean(value):
 
 def norm(value):
     return clean(value).upper()
-
-
-def load_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def write_json(path, data):
-    path.write_text(
-        json.dumps(data, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
 
 
 def extract_rows(container):

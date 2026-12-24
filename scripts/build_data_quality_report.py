@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 from anac_sources import parse_amount
+from shard_codec import read_json
 
 ROOT = Path(".")
 BRANCH_DIR = ROOT / "docs" / "data" / "branches"
@@ -49,7 +50,7 @@ def record_key(record):
 
 
 def load_rows(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
 
     if isinstance(data, list):
         return data

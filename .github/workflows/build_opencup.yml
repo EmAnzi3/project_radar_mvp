@@ -186,6 +186,9 @@ jobs:
           import sys
           from pathlib import Path
 
+          sys.path.insert(0, "scripts")
+          from shard_codec import read_json
+
           branch_dir = Path("docs/data/branches")
           maps_count = 0
 
@@ -193,7 +196,7 @@ jobs:
               if path.name == "index.json":
                   continue
 
-              data = json.loads(path.read_text(encoding="utf-8"))
+              data = read_json(path)
 
               if isinstance(data, list):
                   rows = data
@@ -245,6 +248,9 @@ jobs:
           import sys
           from pathlib import Path
 
+          sys.path.insert(0, "scripts")
+          from shard_codec import read_json
+
           errors = []
 
           def csv_count(path):
@@ -252,7 +258,7 @@ jobs:
                   return max(sum(1 for _ in f) - 1, 0)
 
           def load_projects(path):
-              data = json.loads(path.read_text(encoding="utf-8"))
+              data = read_json(path)
               if isinstance(data, list):
                   return data
               for key in ("projects", "records", "items", "data", "rows"):
