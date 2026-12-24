@@ -5,6 +5,8 @@ from html import escape
 from pathlib import Path
 from datetime import datetime
 
+from anac_sources import UNKNOWN_TAX
+
 
 INPUT = Path("reports/national_anac_operational_enriched_step2.csv")
 OUT_CSV = Path("reports/national_anac_relevant_awards.csv")
@@ -321,11 +323,11 @@ def main():
                 label += f" ({c['role']})"
             contractor_names.append(label)
 
-            if c["tax"]:
-                contractor_ids.append(c["tax"])
+            # Stessa posizione del nome: la pagina abbina nome e P.IVA per indice.
+            contractor_ids.append(c["tax"] or UNKNOWN_TAX)
 
         item["contractors"] = " | ".join(contractor_names)
-        item["contractor_tax_codes"] = " | ".join(sorted(set(contractor_ids)))
+        item["contractor_tax_codes"] = " | ".join(contractor_ids)
 
         output.append(item)
 

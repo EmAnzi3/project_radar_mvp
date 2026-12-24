@@ -315,6 +315,11 @@ def apply_branch_assignment(record, branch_map):
 
     return record
 
+def rounded(value):
+    text = clean(value)
+    return str(round(float(text), 1)) if text else ""
+
+
 def normalize(r, source_name):
     return {
         "id": "",
@@ -343,6 +348,9 @@ def normalize(r, source_name):
         "contractor_tax_codes": clean(r.get("contractor_tax_codes") or r.get("contractor_tax_code")),
         "award_date": clean(r.get("award_date")),
         "award_result": clean(r.get("award_result")),
+        "award_amount_eur": clean(r.get("award_amount_eur")),
+        "award_share_pct": rounded(r.get("award_share_pct")),
+        "award_weight": clean(r.get("award_weight")),
         "source_url": clean(r.get("source_url") or r.get("url")),
         "has_anac": bool(clean(r.get("cig")) or clean(r.get("contractors")) or clean(r.get("award_date"))),
     }
@@ -1431,6 +1439,9 @@ def strip_anac_fields_for_opencup(row):
     r["contractors"] = ""
     r["contractor_tax_codes"] = ""
     r["contractors_summary"] = ""
+    r["award_amount_eur"] = ""
+    r["award_share_pct"] = ""
+    r["award_weight"] = ""
     r["award_date"] = ""
     r["award_result"] = ""
     r["award_amount_eur"] = ""

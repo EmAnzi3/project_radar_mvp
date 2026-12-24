@@ -3,6 +3,9 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
+from anac_sources import parse_amount
+from reapply_change_markers import record_key
+
 ROOT = Path(".")
 BRANCH_INDEX = ROOT / "docs" / "data" / "branches" / "index.json"
 BRANCH_DIR = ROOT / "docs" / "data" / "branches"
@@ -87,15 +90,6 @@ def has_contractor(record):
     return False
 
 
-def to_number(value):
-    text = clean(value)
-    text = text.replace("€", "").replace(" ", "").replace(".", "").replace(",", ".")
-    try:
-        return float(text)
-    except Exception:
-        return 0.0
-
-
 def area_for_region(region):
     return AREA_BY_REGION.get(norm(region), "Non classificata")
 
@@ -112,6 +106,7 @@ def main():
     branch_stats = []
     total_with_contractor = 0
     total_value = 0.0
+    seen_keys = set()
 
     segment_counter = Counter()
     region_counter = Counter()
@@ -145,12 +140,22 @@ def main():
         branch_value = 0.0
 
         for r in rows:
-            project_value = to_number(r.get("project_value"))
+            project_value = parse_amount(r.get("project_value"))
             branch_value += project_value
-            total_value += project_value
 
             if has_contractor(r):
                 with_contractor += 1
+
+            # Un progetto con filiale ambigua compare in piu' filiali:
+            # nei totali nazionali va contato una volta sola.
+            key = record_key(r)
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+
+            total_value += project_value
+            if has_contractor(r):
+                total_with_contractor += 1
 
             segment = clean(r.get("segment")) or "Non classificato"
             region = clean(r.get("region")) or "Non indicata"
@@ -169,7 +174,6 @@ def main():
         coverage = round((with_contractor / count) * 100, 1) if count else 0.0
         avg_value = round(branch_value / count, 2) if count else 0.0
 
-        total_with_contractor += with_contractor
 
         branch_stats.append({
             "branch": branch_name,

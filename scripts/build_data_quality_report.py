@@ -4,6 +4,8 @@ from pathlib import Path
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
+from anac_sources import parse_amount
+
 ROOT = Path(".")
 BRANCH_DIR = ROOT / "docs" / "data" / "branches"
 OUT_JSON = ROOT / "docs" / "data" / "data_quality.json"
@@ -71,7 +73,7 @@ def has_project_value(record):
         return False
 
     try:
-        return float(text.replace(".", "").replace(",", ".")) > 0
+        return parse_amount(text) > 0
     except Exception:
         return False
 
