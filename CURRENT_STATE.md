@@ -1,5 +1,17 @@
 # Current State
 
+### Subappaltatori 2026-12-24
+
+`scripts/apply_subcontractors_to_master.py` aggiunge `subcontractors` ai progetti subito prima della creazione dei file per filiale. Il riquadro e le etichette delle categorie sono in `docs/subcontractors.js`.
+
+File richiesti nella release `anac-raw-2026`:
+
+- `subappalti.zip`: file completo ANAC (su ANAC si chiama `subappalti_csv.zip`, va rinominato);
+- `AAAAMMGG-subappalti_csv.zip`: tutti gli aggiornamenti mensili, senza rinominarli;
+- `pnrr_subappaltatori.zip`: `PNRR_Subappaltatori_Gare.csv` di Italia Domani, compresso.
+
+Limiti: circa 8.600 imprese hanno solo la P.IVA perché ANAC non fornisce il nome; un subappalto è collegato al CIG, quindi un CIG con più CUP lo mostra su ognuno; le autorizzazioni più recenti arrivano con qualche mese di ritardo.
+
 ### Aggiudicatari — Pubblicità legale ANAC 2026-12-24
 
 `scripts/fetch_anac_pvl.py` raccoglie esiti, affidamenti diretti e bandi da 100.000 € in su, al massimo una richiesta al secondo, nel file `pvl.csv.gz` della release `anac-raw-2026`. "Refresh ANAC only" lo aggiorna (ultimi 14 giorni) e lo ricarica; se il sito non risponde usa l'ultimo file. Primo caricamento: dal 2026-01-01.
