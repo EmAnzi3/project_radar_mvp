@@ -205,6 +205,10 @@ jobs:
             --out-dir docs/data/branches \
             --max-file-mb 45
 
+      - name: Build awarded works
+        run: |
+          python -u scripts/build_awards_dataset.py
+
       - name: Rebuild homepage stats
         run: |
           python -u scripts/build_home_stats.py
@@ -427,6 +431,7 @@ jobs:
             -- docs/data/update_manifest.json
 
           git add -A docs/data/branches
+          git add docs/data/awards.json
           git add docs/data/anac_level_stats.json
           git add docs/data/home_stats.json
           git add docs/data/data_quality.json
