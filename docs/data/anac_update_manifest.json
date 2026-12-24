@@ -1,256 +1,256 @@
 {
   "run_id": "anac-only",
-  "generated_at_utc": "2026-12-24T10:03:22.442444+00:00",
-  "anac_added_records": 18020,
-  "new_company_match_projects": 18020,
-  "unique_company_match_delta": 17993,
-  "previous_with_contractor": 132767,
+  "generated_at_utc": "2026-12-24T11:03:32.700072+00:00",
+  "anac_added_records": 0,
+  "new_company_match_projects": 0,
+  "unique_company_match_delta": 0,
+  "previous_with_contractor": 150760,
   "current_with_contractor": 150760,
-  "previous_home_total_with_contractor": 145345,
+  "previous_home_total_with_contractor": 150760,
   "current_home_total_with_contractor": 150760,
-  "home_total_with_contractor_delta": 5415,
+  "home_total_with_contractor_delta": 0,
   "previous_technical_match_projects": 247688,
   "current_technical_match_projects": 247688,
   "new_technical_match_projects": 0,
-  "previous_enriched_projects": 166326,
+  "previous_enriched_projects": 189581,
   "current_enriched_projects": 189581,
-  "new_enriched_projects": 23255,
-  "previous_confirmed_projects": 132783,
+  "new_enriched_projects": 0,
+  "previous_confirmed_projects": 150760,
   "current_confirmed_projects": 150760,
-  "new_confirmed_projects": 17977,
+  "new_confirmed_projects": 0,
   "by_branch": [
     {
       "branch": "AMBIGUA",
-      "anac_added": 567,
-      "previous_with_contractor": 4978,
+      "anac_added": 0,
+      "previous_with_contractor": 5544,
       "current_with_contractor": 5544
     },
     {
       "branch": "Albenga",
-      "anac_added": 189,
-      "previous_with_contractor": 1537,
+      "anac_added": 0,
+      "previous_with_contractor": 1726,
       "current_with_contractor": 1726
     },
     {
       "branch": "Bari",
-      "anac_added": 1216,
-      "previous_with_contractor": 10918,
+      "anac_added": 0,
+      "previous_with_contractor": 12132,
       "current_with_contractor": 12132
     },
     {
       "branch": "Bergamo",
-      "anac_added": 264,
-      "previous_with_contractor": 2103,
+      "anac_added": 0,
+      "previous_with_contractor": 2367,
       "current_with_contractor": 2367
     },
     {
       "branch": "Bologna",
-      "anac_added": 343,
-      "previous_with_contractor": 2893,
+      "anac_added": 0,
+      "previous_with_contractor": 3236,
       "current_with_contractor": 3236
     },
     {
       "branch": "Bolzano",
-      "anac_added": 581,
-      "previous_with_contractor": 2563,
+      "anac_added": 0,
+      "previous_with_contractor": 3143,
       "current_with_contractor": 3143
     },
     {
       "branch": "Brescia",
-      "anac_added": 438,
-      "previous_with_contractor": 2838,
+      "anac_added": 0,
+      "previous_with_contractor": 3276,
       "current_with_contractor": 3276
     },
     {
       "branch": "Cagliari",
-      "anac_added": 440,
-      "previous_with_contractor": 3051,
+      "anac_added": 0,
+      "previous_with_contractor": 3490,
       "current_with_contractor": 3490
     },
     {
       "branch": "Catania",
-      "anac_added": 1333,
-      "previous_with_contractor": 8709,
+      "anac_added": 0,
+      "previous_with_contractor": 10040,
       "current_with_contractor": 10040
     },
     {
       "branch": "Cosenza",
-      "anac_added": 859,
-      "previous_with_contractor": 6368,
+      "anac_added": 0,
+      "previous_with_contractor": 7225,
       "current_with_contractor": 7225
     },
     {
       "branch": "Cuneo",
-      "anac_added": 215,
-      "previous_with_contractor": 1560,
+      "anac_added": 0,
+      "previous_with_contractor": 1775,
       "current_with_contractor": 1775
     },
     {
       "branch": "Firenze",
-      "anac_added": 600,
-      "previous_with_contractor": 4457,
+      "anac_added": 0,
+      "previous_with_contractor": 5057,
       "current_with_contractor": 5057
     },
     {
       "branch": "Frosinone",
-      "anac_added": 371,
-      "previous_with_contractor": 2318,
+      "anac_added": 0,
+      "previous_with_contractor": 2688,
       "current_with_contractor": 2688
     },
     {
       "branch": "Genova",
-      "anac_added": 235,
-      "previous_with_contractor": 1908,
+      "anac_added": 0,
+      "previous_with_contractor": 2140,
       "current_with_contractor": 2140
     },
     {
       "branch": "Lecco",
-      "anac_added": 102,
-      "previous_with_contractor": 817,
+      "anac_added": 0,
+      "previous_with_contractor": 918,
       "current_with_contractor": 918
     },
     {
       "branch": "Livorno",
-      "anac_added": 302,
-      "previous_with_contractor": 2382,
+      "anac_added": 0,
+      "previous_with_contractor": 2684,
       "current_with_contractor": 2684
     },
     {
       "branch": "Lucca",
-      "anac_added": 340,
-      "previous_with_contractor": 2214,
+      "anac_added": 0,
+      "previous_with_contractor": 2554,
       "current_with_contractor": 2554
     },
     {
       "branch": "Milano Est",
-      "anac_added": 151,
-      "previous_with_contractor": 1188,
+      "anac_added": 0,
+      "previous_with_contractor": 1339,
       "current_with_contractor": 1339
     },
     {
       "branch": "Milano Nord",
-      "anac_added": 279,
-      "previous_with_contractor": 2205,
+      "anac_added": 0,
+      "previous_with_contractor": 2484,
       "current_with_contractor": 2484
     },
     {
       "branch": "Milano Ovest",
-      "anac_added": 347,
-      "previous_with_contractor": 3000,
+      "anac_added": 0,
+      "previous_with_contractor": 3346,
       "current_with_contractor": 3346
     },
     {
       "branch": "Milano Sud",
-      "anac_added": 205,
-      "previous_with_contractor": 1951,
+      "anac_added": 0,
+      "previous_with_contractor": 2156,
       "current_with_contractor": 2156
     },
     {
       "branch": "NON ASSEGNATA",
-      "anac_added": 204,
-      "previous_with_contractor": 373,
+      "anac_added": 0,
+      "previous_with_contractor": 577,
       "current_with_contractor": 577
     },
     {
       "branch": "Napoli",
-      "anac_added": 1048,
-      "previous_with_contractor": 6858,
+      "anac_added": 0,
+      "previous_with_contractor": 7904,
       "current_with_contractor": 7904
     },
     {
       "branch": "Padova",
-      "anac_added": 476,
-      "previous_with_contractor": 4238,
+      "anac_added": 0,
+      "previous_with_contractor": 4711,
       "current_with_contractor": 4711
     },
     {
       "branch": "Parma",
-      "anac_added": 276,
-      "previous_with_contractor": 2168,
+      "anac_added": 0,
+      "previous_with_contractor": 2444,
       "current_with_contractor": 2444
     },
     {
       "branch": "Perugia",
-      "anac_added": 276,
-      "previous_with_contractor": 2677,
+      "anac_added": 0,
+      "previous_with_contractor": 2953,
       "current_with_contractor": 2953
     },
     {
       "branch": "Rimini",
-      "anac_added": 1049,
-      "previous_with_contractor": 8082,
+      "anac_added": 0,
+      "previous_with_contractor": 9131,
       "current_with_contractor": 9131
     },
     {
       "branch": "Roma Aurelia",
-      "anac_added": 263,
-      "previous_with_contractor": 1792,
+      "anac_added": 0,
+      "previous_with_contractor": 2054,
       "current_with_contractor": 2054
     },
     {
       "branch": "Roma Nomentana",
-      "anac_added": 968,
-      "previous_with_contractor": 7441,
+      "anac_added": 0,
+      "previous_with_contractor": 8406,
       "current_with_contractor": 8406
     },
     {
       "branch": "SALERNO",
-      "anac_added": 615,
-      "previous_with_contractor": 4663,
+      "anac_added": 0,
+      "previous_with_contractor": 5278,
       "current_with_contractor": 5278
     },
     {
       "branch": "Sassari",
-      "anac_added": 567,
-      "previous_with_contractor": 2873,
+      "anac_added": 0,
+      "previous_with_contractor": 3439,
       "current_with_contractor": 3439
     },
     {
       "branch": "Sassuolo",
-      "anac_added": 194,
-      "previous_with_contractor": 1439,
+      "anac_added": 0,
+      "previous_with_contractor": 1632,
       "current_with_contractor": 1632
     },
     {
       "branch": "Sondrio",
-      "anac_added": 131,
-      "previous_with_contractor": 927,
+      "anac_added": 0,
+      "previous_with_contractor": 1058,
       "current_with_contractor": 1058
     },
     {
       "branch": "Torino",
-      "anac_added": 708,
-      "previous_with_contractor": 5649,
+      "anac_added": 0,
+      "previous_with_contractor": 6356,
       "current_with_contractor": 6356
     },
     {
       "branch": "Trento",
-      "anac_added": 304,
-      "previous_with_contractor": 2170,
+      "anac_added": 0,
+      "previous_with_contractor": 2474,
       "current_with_contractor": 2474
     },
     {
       "branch": "Treviso",
-      "anac_added": 414,
-      "previous_with_contractor": 2632,
+      "anac_added": 0,
+      "previous_with_contractor": 3046,
       "current_with_contractor": 3046
     },
     {
       "branch": "Udine",
-      "anac_added": 614,
-      "previous_with_contractor": 4533,
+      "anac_added": 0,
+      "previous_with_contractor": 5147,
       "current_with_contractor": 5147
     },
     {
       "branch": "Venezia",
-      "anac_added": 219,
-      "previous_with_contractor": 1809,
+      "anac_added": 0,
+      "previous_with_contractor": 2028,
       "current_with_contractor": 2028
     },
     {
       "branch": "Verona",
-      "anac_added": 317,
-      "previous_with_contractor": 2485,
+      "anac_added": 0,
+      "previous_with_contractor": 2802,
       "current_with_contractor": 2802
     }
   ],
