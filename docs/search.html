@@ -738,6 +738,12 @@
       font-variant-numeric: tabular-nums;
     }
 
+    @media (max-width: 1250px) {
+      .branch-dashboard-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1000px) {
       .branch-dashboard-head {
         display: block;
@@ -767,7 +773,8 @@
 
     .branch-anac-visual {
       display: grid;
-      grid-template-columns: 190px minmax(0, 1fr);
+      /* La legenda va sotto il grafico quando il riquadro e' stretto. */
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
       gap: 14px;
       align-items: center;
     }

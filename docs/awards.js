@@ -35,13 +35,13 @@
 
   const SOURCE = "Pubblicità legale ANAC";
   // Segmento prevalente nei progetti del radar con la stessa categoria o lo stesso tipo di lavoro.
-  const ROADS = "Lavori pubblici strade", NETWORKS = "Impiantisti sottoservizi", BUILDINGS = "Edilizia";
+  const ROADS = "Lavori pubblici strade", NETWORKS = "Impiantisti sottoservizi", BUILDINGS = "Edilizia", WASTE = "Bonifiche e gestione rifiuti";
   const SEGMENT = {
     "OG 3": ROADS, "OG 4": ROADS, "OG 10": ROADS, "OS 9": ROADS, "OS 10": ROADS, "OS 12-A": ROADS, "OS 12-B": ROADS, "OS 21": ROADS, "OS 26": ROADS, "OS 29": ROADS,
-    "OG 5": NETWORKS, "OG 6": NETWORKS, "OG 7": NETWORKS, "OG 8": NETWORKS, "OG 12": NETWORKS, "OG 13": NETWORKS, "OS 14": NETWORKS, "OS 22": NETWORKS, "OS 35": NETWORKS,
+    "OG 5": NETWORKS, "OG 6": NETWORKS, "OG 7": NETWORKS, "OG 8": NETWORKS, "OG 12": WASTE, "OG 13": NETWORKS, "OS 14": WASTE, "OS 22": NETWORKS, "OS 35": NETWORKS,
     "OS 23": "Demolizioni"
   };
-  const GROUP_SEGMENT = { roads: ROADS, water: NETWORKS, waste: NETWORKS, earth: ROADS, energy: BUILDINGS, buildings: BUILDINGS };
+  const GROUP_SEGMENT = { roads: ROADS, water: NETWORKS, waste: WASTE, earth: ROADS, energy: BUILDINGS, buildings: BUILDINGS };
   let patterns = null;
 
   const isWork = r => r.record_type === "work";
