@@ -64,30 +64,46 @@ class DatasetTest(unittest.TestCase):
             awards.correct_amounts(rows)
         self.assertEqual((rows["C1"]["amount_eur"], rows["C2"]["amount_eur"]), (200000.0, "300000"))
 
-    def test_page_reads_the_published_file(self):
-        rows = {"C1": award(municipality="ROMA", description="Demolizione", published="2026-07-02"),
-                "C2": award("C2", municipality="BARI", categories="OG 3", framework="1", cup="J11B22000000001")}
-        projects = {"P": {"title": "Scuola", "segment": "S", "branch": "AMBIGUA", "province": "ROMA"}}
-        links = defaultdict(set, {"C1": {"P"}, "C2": {"J11B22000000001"}})
-        located = locate(rows.values())
+    def test_award_goes_to_project_or_place(self):
+        rows = [award(municipality="ROMA"), award("C2", municipality="ROMA"), award("C3")]
+        located, projects = locate(rows), {"P": {"province": "ROMA", "slugs": {"Lecco"}}}
+        links = defaultdict(set, {"C2": {"P"}})
+        self.assertEqual(awards.target_slugs("C1", links, projects, located), {"AMBIGUA", "Roma_Aurelia", "Roma_Nomentana"})
+        self.assertEqual(awards.target_slugs("C2", links, projects, located), {"Lecco"})
+        self.assertEqual(awards.target_slugs("C3", links, projects, located), {"NON_ASSEGNATA"})
+
+    def test_page_merges_projects_and_works(self):
+        rows = {"C1": award(description="Demolizione"), "C2": award("C2", municipality="BARI", categories="OG 3", framework="1", cup="J11B22000000001"),
+                "C3": award("C3", published="2026-07-09", municipality="ROMA", contractors="GAMMA", contractor_tax_codes="8"),
+                "C4": award("C4", kind="affidamento", amount_eur="9000000000", municipality="BARI")}
+        projects = {"P": {"province": "ROMA", "slugs": {"X"}}, "Q": {"province": "ROMA", "slugs": {"X"}}}
+        links = defaultdict(set, {"C1": {"P"}, "C2": {"J11B22000000001"}, "C3": {"P", "Q"}})
         subs = {"C2": [{"name": "BETA", "tax_code": "7", "date": "2026-08-01", "categories": ["OS 1"]}]}
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "awards.json"
-            awards.write(awards.build(rows, links, projects, located, subs), path)
+            path = Path(folder) / "X.json"
+            awards.write(awards.build(rows, links, projects, locate(rows.values()), {"BARI": "BARI"}, subs), path)
             script = """
               const A = require(process.argv[1]), d = JSON.parse(require('fs').readFileSync(process.argv[2]));
-              const all = A.decode(d), cigs = f => A.filter(all, f).map(a => a.cig);
-              console.log(JSON.stringify({ aurelia: cigs({branch: 'Roma Aurelia'}), heavy: cigs({category: 'heavy'}), og3: cigs({category: 'OG 3'}),
-                earth: cigs({category: 'earth'}), outside: cigs({link: 'outside'}), q: cigs({q: 'beta'}), noFramework: cigs({framework: 'no'}),
-                newest: A.sort(all, 'date', 'desc')[0].cig, csv: A.csv(all).split('\\r\\n') }));"""
-            result = json.loads(subprocess.run(["node", "-e", script, str(ROOT / "docs/awards.js"), str(path)], capture_output=True, text=True, check=True).stdout)
-        self.assertEqual((result["aurelia"], result["heavy"], result["og3"], result["earth"]), (["C1"], ["C2", "C1"], ["C2"], ["C1"]))
-        self.assertEqual((result["outside"], result["q"], result["noFramework"], result["newest"]), (["C2"], ["C2"], ["C1"], "C1"))
-        # Una riga per impresa: 2 + 2 aggiudicatari e 1 subappaltatore, zeri iniziali della P.IVA intatti.
-        self.assertEqual(len(result["csv"]), 6)
-        self.assertTrue(result["csv"][1].startswith('"00123";"ALFA";"Aggiudicatario";"Bari"'))
-        self.assertIn('"J11B22000000001";"No"', result["csv"][1])
-        self.assertIn('"7";"BETA";"Subappaltatore"', result["csv"][3])
+              const projects = [{cup: 'P', title: 'Asfalti', project_value: '900000.0', awards: [{cig: 'C1', contractors: 'ALFA SPA', contractor_tax_codes: '00123', award_date: '2026-06-01'}], anac_level: 'confirmed'},
+                {cup: 'Q', title: 'Scuola', project_value: '100000', anac_level: 'none'}, {cup: 'Z', title: 'Rifacimento fognatura'}];
+              const all = A.merge(projects, d);
+              console.log(JSON.stringify({ all, types: all.map(r => A.types(r)), since: A.since('2026-12-24', 7),
+                csv: A.companiesCsv(all).split('\\r\\n'), recent: A.companiesCsv(all, '2026-07-05').split('\\r\\n') }));"""
+            r = json.loads(subprocess.run(["node", "-e", script, str(ROOT / "docs/awards.js"), str(path)], capture_output=True, text=True, check=True).stdout)
+        p, q, z, c2, c4 = r["all"]
+        # L'esito gia' presente non viene duplicato ne' modificato, quello mancante si aggiunge.
+        self.assertEqual([(a["cig"], a["contractors"], a["award_date"]) for a in p["awards"]], [("C3", "GAMMA", "2026-07-09"), ("C1", "ALFA SPA", "2026-06-01")])
+        self.assertEqual((p["anac_level"], p["latest_notice"], p["latest_amount"]), ("confirmed", "2026-07-09", 250000))
+        self.assertEqual((q["contractors"], q["anac_level"]), ("GAMMA", "review"))
+        self.assertNotIn("latest_notice", z)
+        self.assertEqual((c2["record_type"], c2["segment"], c2["province"], c2["cup"], c2["subcontractors"][0]["name"]),
+                         ("work", "Lavori pubblici strade", "BARI", "J11B22000000001", "BETA"))
+        self.assertEqual((c4["project_value"], c4["anac_level"]), ("", "review"))
+        self.assertEqual(r["types"], [["roads"], ["buildings"], ["water"], ["roads"], []])
+        self.assertEqual(r["since"], "2026-12-18")
+        self.assertTrue(r["csv"][2].startswith('"00123";"ALFA SPA";"Aggiudicatario"'))
+        # Con un periodo restano solo i contratti e i subappalti di quel periodo.
+        self.assertEqual([line.split(";")[1] for line in r["recent"][1:]], ['"GAMMA"', '"GAMMA"', '"BETA"'])
 
 
 if __name__ == "__main__":

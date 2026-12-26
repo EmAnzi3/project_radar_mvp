@@ -1,8 +1,10 @@
-"""Costruisce docs/data/awards.json: i lavori pubblici aggiudicati, uno per CIG.
+"""Costruisce docs/data/awards/<filiale>.json: i lavori pubblici aggiudicati.
 
 Il radar parte dai progetti OpenCUP e cerca chi li ha vinti; qui si parte dagli
 esiti della Pubblicita' a valore legale ANAC, quindi compaiono anche i lavori
-senza un progetto collegato. Va eseguito dopo la creazione dei file per
+senza un progetto collegato. La pagina di ricerca unisce i due elenchi
+(docs/awards.js): gli esiti collegati completano la scheda del progetto, gli
+altri diventano record a se'. Va eseguito dopo la creazione dei file per
 filiale: da questi ricava i progetti collegati e la filiale di ogni comune,
 cosi' le assegnazioni coincidono con quelle della ricerca progetti.
 """
@@ -13,22 +15,24 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 
-from anac_sources import PVL_FILE, RAW_DIR, UNKNOWN_NAME, clean, contractor_name, iter_rows, list_sources, parse_amount
+from anac_sources import PVL_FILE, RAW_DIR, clean, contractor_name, iter_rows, list_sources, parse_amount
 from apply_subcontractors_to_master import build as build_subcontractors
+from build_branch_shards import safe_slug
 from shard_codec import read_json
 
 BRANCH_DIR = Path("docs/data/branches")
 MUNICIPALITIES = Path("config/istat_municipalities.csv")
-OUT = Path("docs/data/awards.json")
+OUT_DIR = Path("docs/data/awards")
 MIN_AMOUNT = 100_000
 # Un affidamento diretto di lavori oltre la soglia europea e' quasi sempre una virgola sbagliata.
 MAX_DIRECT_AWARD = 5_500_000
 UNRESOLVED = "DA VERIFICARE"
 # Colonne assenti nei file raccolti prima di questa versione.
 NEW_COLUMNS = ("municipality", "province", "categories", "cup", "framework")
+# Nomi usati da OpenCUP, diversi da quelli ISTAT.
+PROVINCE_ALIASES = {"Reggio Calabria": "Reggio di Calabria", "Valle d'Aosta": "Aosta"}
 SOA_RE = re.compile(r"^(OG|OS) \d+(-[AB])?$")
 MAX_AWARD_SUBCONTRACTORS = 20
 # ANAC indica le categorie SOA solo da luglio 2026: prima si usa l'oggetto del lavoro.
@@ -109,8 +113,8 @@ def link_cups(awards, cup_zip=RAW_DIR / "cup.zip"):
 
 
 def read_radar(cups, branch_dir=BRANCH_DIR):
-    """Progetti collegati e filiali dei comuni, letti dai file per filiale."""
-    projects, places = {}, defaultdict(Counter)
+    """Progetti collegati, filiali dei comuni e nomi dei comuni come li scrive il radar."""
+    projects, places, names = {}, defaultdict(Counter), defaultdict(Counter)
     index = read_json(branch_dir / "index.json")
     for branch in index["branches"]:
         for part in branch["files"]:
@@ -121,13 +125,13 @@ def read_radar(cups, branch_dir=BRANCH_DIR):
                     name = " | ".join(split_list(r.get("branch_candidates")))
                 if name and name != "NON ASSEGNATA":
                     places[key(r.get("municipality"))][(key(r.get("province")), name)] += 1
+                    names[key(r.get("municipality"))][clean(r.get("municipality"))] += 1
                 cup = clean(r.get("cup")).upper()
                 if cup in cups:
-                    projects[cup] = {
-                        "title": clean(r.get("title")), "segment": clean(r.get("segment")),
-                        "branch": clean(r.get("branch")), "province": key(r.get("province")),
-                    }
-    return projects, places
+                    # Un progetto ambiguo e' ripetuto nei file di tutte le filiali possibili.
+                    project = projects.setdefault(cup, {"province": key(r.get("province")), "slugs": set()})
+                    project["slugs"].add(branch["slug"])
+    return projects, places, {town: found.most_common(1)[0][0] for town, found in names.items()}
 
 
 def read_municipalities(path=MUNICIPALITIES):
@@ -135,7 +139,8 @@ def read_municipalities(path=MUNICIPALITIES):
     by_code, by_name = {}, defaultdict(list)
     with Path(path).open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f, delimiter=";"):
-            item = (row["municipality"].split("/")[0], row["province"].split("/")[0], row["region"].split("/")[0])
+            province = row["province"].split("/")[0]
+            item = (row["municipality"].split("/")[0], PROVINCE_ALIASES.get(province, province), row["region"].split("/")[0])
             by_code[row["code"]] = item
             by_name[key(row["municipality"])].append(item)
     return by_code, by_name
@@ -216,11 +221,11 @@ class Table:
         self.values, self.index = [], {}
 
     def add(self, value):
-        key = json.dumps(value, ensure_ascii=False)
-        if key not in self.index:
-            self.index[key] = len(self.values)
+        text = json.dumps(value, ensure_ascii=False)
+        if text not in self.index:
+            self.index[text] = len(self.values)
             self.values.append(value)
-        return self.index[key]
+        return self.index[text]
 
 
 def companies(row):
@@ -234,39 +239,55 @@ def companies(row):
     return result
 
 
-def build(awards, links, projects, located, subcontractors):
-    company, buyer, place, category, project = Table(), Table(), Table(), Table(), Table()
+def without_accents(value):
+    text = unicodedata.normalize("NFD", clean(value).upper())
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def target_slugs(cig, links, projects, located):
+    """File in cui serve l'esito: quelli dei progetti collegati, altrimenti la filiale del comune."""
+    linked = [projects[c]["slugs"] for c in links[cig] if c in projects]
+    if linked:
+        return set().union(*linked)
+    branches = located[cig][3].split(" | ")
+    if branches == [UNRESOLVED]:
+        return {"NON_ASSEGNATA"}
+    return {safe_slug(b) for b in branches} | ({"AMBIGUA"} if len(branches) > 1 else set())
+
+
+def build(awards, links, projects, located, names, subcontractors):
+    company, buyer, place, category = Table(), Table(), Table(), Table()
     rows = []
     for cig, row in sorted(awards.items(), key=lambda kv: (kv[1]["published"], kv[0])):
         codes = soa_codes(row["categories"])
         linked = sorted(c for c in links[cig] if c in projects)
+        town, province, region, branch = located[cig]
         subs = [
-            [company.add([s["name"], s["tax_code"]]), s.get("date", ""), " | ".join(s.get("categories", []))]
+            [company.add([s["name"], s["tax_code"]]), s.get("date", ""), s.get("categories", [])]
             for s in subcontractors.get(cig, [])[:MAX_AWARD_SUBCONTRACTORS]
         ]
         rows.append([
             row["published"], cig, round(float(row["amount_eur"])), row["description"],
             [company.add(c) for c in companies(row)], buyer.add(row["buyer"]),
-            place.add(list(located[cig])),
-            [category.add(c) for c in codes],
-            [project.add([c, projects[c]["title"][:140], projects[c]["segment"], projects[c]["branch"]]) for c in linked],
+            place.add([names.get(key(town), town.upper()), without_accents(province), without_accents(region), branch]),
+            [category.add(c) for c in codes], linked,
             row["notice_id"], 1 if row["framework"] == "1" else 0, subs,
             "" if linked else " ".join(sorted(links[cig])[:2]),
             [] if codes else work_groups(row["description"]),
             1 if is_doubtful_amount(row) else 0,
         ])
     return {
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "first_date": min(r[0] for r in rows), "last_date": max(r[0] for r in rows),
-        "min_amount": MIN_AMOUNT, "count": len(rows),
+        "last_date": max(r[0] for r in rows), "count": len(rows), "without_project": sum(not r[8] for r in rows),
         "fields": ["date", "cig", "amount", "description", "companies", "buyer", "place", "categories",
-                   "projects", "notice", "framework", "subcontractors", "other_cups", "deduced_groups", "doubtful_amount"],
+                   "cups", "notice", "framework", "subcontractors", "other_cups", "deduced_groups", "doubtful_amount"],
+        # Stesse regole per stimare il tipo di lavoro dal titolo dei progetti senza esito.
+        "group_patterns": {name: pattern.pattern for name, pattern in GROUP_PATTERNS.items()},
         "companies": company.values, "buyers": buyer.values, "places": place.values,
-        "categories": category.values, "projects": project.values, "rows": rows,
+        "categories": category.values, "rows": rows,
     }
 
 
-def write(data, path=OUT):
+def write(data, path):
     """Una voce per riga, dalla piu' vecchia: git salva solo le righe nuove."""
     def dump(value):
         return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
@@ -289,19 +310,30 @@ def main():
         return
     correct_amounts(awards)
     links = link_cups(awards)
-    projects, places = read_radar({c for cups in links.values() for c in cups})
+    projects, places, names = read_radar({c for cups in links.values() for c in cups})
     located = locate(awards, links, projects, places, read_municipalities())
     subcontractors = build_subcontractors({cig: {cig} for cig in awards})
-    data = build(awards, links, projects, located, subcontractors)
-    write(data)
 
-    unresolved = sum(place[3] == UNRESOLVED for place in located.values())
+    by_slug = defaultdict(dict)
+    for cig, row in awards.items():
+        for slug in target_slugs(cig, links, projects, located):
+            by_slug[slug][cig] = row
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for old in OUT_DIR.glob("*.json"):
+        old.unlink()
+    index = {"awards": len(awards), "without_project": sum(not any(c in projects for c in links[cig]) for cig in awards),
+             "first_date": min(r["published"] for r in awards.values()), "last_date": max(r["published"] for r in awards.values()),
+             "branches": {}}
+    for slug, rows in sorted(by_slug.items()):
+        data = build(rows, links, projects, located, names, subcontractors)
+        write(data, OUT_DIR / f"{slug}.json")
+        index["branches"][slug] = {"awards": data["count"], "without_project": data["without_project"]}
+    write(index, OUT_DIR / "index.json")
+
     print(json.dumps({
-        "awards": data["count"], "outside_radar": sum(not r[8] for r in data["rows"]),
-        "companies": len(data["companies"]), "without_branch": unresolved,
-        "companies_without_name": sum(c[0] == UNKNOWN_NAME for c in data["companies"]),
-        "with_soa": sum(bool(r[7]) for r in data["rows"]), "with_deduced_type": sum(bool(r[13]) for r in data["rows"]), "with_subcontractors": sum(bool(r[11]) for r in data["rows"]),
-        "size_mb": round(OUT.stat().st_size / 1e6, 1),
+        "awards": index["awards"], "without_project": index["without_project"], "files": len(by_slug),
+        "without_branch": sum(place[3] == UNRESOLVED for place in located.values()),
+        "size_mb": round(sum(p.stat().st_size for p in OUT_DIR.glob("*.json")) / 1e6, 1),
     }, indent=2))
 
 

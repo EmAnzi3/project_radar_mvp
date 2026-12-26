@@ -431,7 +431,7 @@ jobs:
             -- docs/data/update_manifest.json
 
           git add -A docs/data/branches
-          git add docs/data/awards.json
+          git add -A docs/data/awards
           git add docs/data/anac_level_stats.json
           git add docs/data/home_stats.json
           git add docs/data/data_quality.json

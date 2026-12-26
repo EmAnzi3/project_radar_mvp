@@ -1,15 +1,19 @@
 # Current State
 
-### Lavori aggiudicati 2026-12-24
+### Elenco unico: progetti e lavori ANAC 2026-12-26
 
-`scripts/build_awards_dataset.py` crea `docs/data/awards.json` dopo i file per filiale, nei workflow "Refresh ANAC only" e OpenCUP. Pagina `docs/awards.html`, logica in `docs/awards.js`.
+`scripts/build_awards_dataset.py` crea `docs/data/awards/<filiale>.json` dopo i file per filiale, nei workflow "Refresh ANAC only" e OpenCUP. `docs/awards.js` li unisce ai progetti nella pagina di ricerca: un esito collegato a un CUP del radar completa la scheda del progetto, gli altri diventano record con origine "Lavori ANAC senza progetto". Se il file manca, la pagina mostra i soli progetti.
 
-- **Prima della pubblicazione** sostituire `pvl.csv.gz` nella release con la raccolta rifatta dal 2026-01-01: quella precedente non ha il comune e lo script, in quel caso, lascia la pagina com'era.
+- L'unione avviene nel browser: file per filiale, totali OpenCUP, home e Aggiornamenti contano solo i progetti.
+- Un esito già presente sul progetto non viene modificato. Uno aggiunto porta il livello a "confermato", oppure a "da verificare" se supera del 20% il valore del progetto.
+- Il segmento Alayan dei lavori senza progetto deriva dalla categoria SOA o dal tipo stimato, secondo il segmento prevalente nei progetti del radar; senza indizi è "Da classificare".
+- Tipo di lavoro dei progetti: categoria SOA dell'esito, altrimenti stima dal titolo. Misura su 7.717 progetti con SOA nota, per "mezzi pesanti": precisione 88%, richiamo 63%.
+- `docs/awards.html` resta solo per reindirizzare i collegamenti salvati.
 - Fonte: Pubblicità legale ANAC, solo lavori, ultimo esito per CIG. Subappaltatori collegati tramite CIG.
-- Comuni: elenco ISTAT in `config/istat_municipalities.csv` (da comuni-json su dati ISTAT). La filiale è quella che il radar usa per lo stesso comune. Gli omonimi si assegnano solo con un riscontro, altrimenti "DA VERIFICARE" (66 lavori). Roma, Milano e i comuni con più filiali possibili compaiono in ciascuna.
+- Comuni: elenco ISTAT in `config/istat_municipalities.csv` (da comuni-json su dati ISTAT). La filiale è quella che il radar usa per lo stesso comune. Gli omonimi si assegnano solo con un riscontro, altrimenti vanno in "NON ASSEGNATA" (64 lavori). Roma, Milano e i comuni con più filiali possibili compaiono in ciascuna.
 - Categorie SOA: ANAC le pubblica da luglio 2026. Dove mancano, il tipo di lavoro è stimato dall'oggetto. Misura su 17.347 lavori con SOA nota, per "mezzi pesanti": precisione 84%, richiamo 68%. Sui singoli gruppi è meno affidabile, soprattutto movimento terra e bonifiche.
 - Importi: se il file mensile ANAC riporta meno della metà dell'avviso vale il file mensile (206 casi, quasi tutti accordi quadro con più imprese). Affidamenti diretti oltre 5,5 milioni: "Da verificare".
-- `awards.json` ha una voce per riga, dalla più vecchia, per pesare poco sullo storico Git.
+- I file hanno una voce per riga, dalla più vecchia, per pesare poco sullo storico Git.
 
 ### Subappaltatori 2026-12-24
 

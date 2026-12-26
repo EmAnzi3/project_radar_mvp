@@ -370,7 +370,7 @@ jobs:
           git add reports/national_operational_by_segment.csv docs/national_operational.html || true
           git add docs/national_anac_relevant_awards.html docs/national_anac_awards_anomalies.html docs/national_anac_enriched.html || true
           git add -A docs/data/branches || true
-          git add docs/data/awards.json || true
+          git add -A docs/data/awards || true
           git add docs/data/update_manifest.json || true
           git add docs/data/data_quality.json || true
           git diff --cached --quiet || git commit -m "Update OpenCUP radar outputs"
