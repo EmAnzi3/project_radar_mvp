@@ -72,6 +72,15 @@ class DatasetTest(unittest.TestCase):
         self.assertEqual(awards.target_slugs("C2", links, projects, located), {"Lecco"})
         self.assertEqual(awards.target_slugs("C3", links, projects, located), {"NON_ASSEGNATA"})
 
+    def test_waste_works_use_the_radar_segment(self):
+        rows = {"C1": award(municipality="BARI", categories="OG 12"), "C2": award("C2", municipality="BARI", description="Rimozione amianto")}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "X.json"
+            awards.write(awards.build(rows, defaultdict(set), {}, locate(rows.values()), {}, {}), path)
+            script = "const A=require(process.argv[1]);console.log(A.merge([],JSON.parse(require('fs').readFileSync(process.argv[2]))).map(r=>r.segment).join())"
+            out = subprocess.run(["node", "-e", script, str(ROOT / "docs/awards.js"), str(path)], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(out.strip(), "Bonifiche e gestione rifiuti,Bonifiche e gestione rifiuti")
+
     def test_page_merges_projects_and_works(self):
         rows = {"C1": award(description="Demolizione"), "C2": award("C2", municipality="BARI", categories="OG 3", framework="1", cup="J11B22000000001"),
                 "C3": award("C3", published="2026-07-09", municipality="ROMA", contractors="GAMMA", contractor_tax_codes="8"),
