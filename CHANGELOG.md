@@ -4,6 +4,8 @@ Formato consigliato: voci brevi, orientate a cosa cambia per il progetto.
 
 ## Unreleased
 
+- 2026-12-26 — Elenco unico per filiale: i 20.292 lavori ANAC senza progetto OpenCUP compaiono nella ricerca insieme ai progetti, che ricevono anche gli esiti mancanti (612 schede in più con aggiudicatario). Nuovi filtri "Tipo di lavoro", "Aggiudicati di recente" e "Origine", export "Imprese per CRM", ultimo contratto in evidenza, schede leggibili da telefono. La pagina "Lavori aggiudicati" rimanda alla ricerca.
+
 - 2026-12-24 — Nuova pagina "Lavori aggiudicati": 36.649 lavori pubblici da 100.000 € vinti nel 2026, di cui 20.292 senza un progetto collegato nel radar. Impresa, P.IVA, importo, comune, filiale, tipo di lavoro e link all'esito; filtro "Lavori da mezzi pesanti"; CSV con una riga per impresa. Il raccoglitore salva anche comune, provincia, categorie SOA, CUP scritto nell'oggetto e accordo quadro.
 
 - 2026-12-24 — Subappaltatori nella scheda progetto (ANAC e PNRR): 49.521 imprese su 41.956 progetti, con attività, data di autorizzazione e lavoro svolto. Due nuovi filtri, tre colonne in fondo all'export CSV, ricerca estesa a tutti gli aggiudicatari e ai subappaltatori. Corretto: importo, data, CIG e fonte dell'affidamento ora sono visibili nell'elenco aggiudicatari.

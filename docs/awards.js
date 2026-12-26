@@ -1,4 +1,5 @@
-/* Vista "Lavori aggiudicati": legge docs/data/awards.json (scripts/build_awards_dataset.py). */
+/* Esiti ANAC nell'elenco della filiale. Legge docs/data/awards/<filiale>.json (scripts/build_awards_dataset.py):
+   gli esiti collegati completano la scheda del progetto, gli altri diventano record "work". */
 (function (root) {
   "use strict";
 
@@ -32,100 +33,191 @@
   const HEAVY_GROUPS = new Set(["earth", "roads", "water", "waste"]);
   const HEAVY = new Set([...HEAVY_GROUPS].flatMap(k => GROUPS[k][1]));
 
-  const plain = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const SOURCE = "Pubblicità legale ANAC";
+  // Segmento prevalente nei progetti del radar con la stessa categoria o lo stesso tipo di lavoro.
+  const ROADS = "Lavori pubblici strade", NETWORKS = "Impiantisti sottoservizi", BUILDINGS = "Edilizia";
+  const SEGMENT = {
+    "OG 3": ROADS, "OG 4": ROADS, "OG 10": ROADS, "OS 9": ROADS, "OS 10": ROADS, "OS 12-A": ROADS, "OS 12-B": ROADS, "OS 21": ROADS, "OS 26": ROADS, "OS 29": ROADS,
+    "OG 5": NETWORKS, "OG 6": NETWORKS, "OG 7": NETWORKS, "OG 8": NETWORKS, "OG 12": NETWORKS, "OG 13": NETWORKS, "OS 14": NETWORKS, "OS 22": NETWORKS, "OS 35": NETWORKS,
+    "OS 23": "Demolizioni"
+  };
+  const GROUP_SEGMENT = { roads: ROADS, water: NETWORKS, waste: NETWORKS, earth: ROADS, energy: BUILDINGS, buildings: BUILDINGS };
+  let patterns = null;
 
-  /* Riporta le righe compatte a oggetti leggibili. */
-  function decode(data) {
-    const at = Object.fromEntries(data.fields.map((name, i) => [name, i]));
-    return data.rows.map(r => {
-      const place = data.places[r[at.place]];
-      const companies = r[at.companies].map(i => ({ id: i, name: data.companies[i][0], tax: data.companies[i][1] }));
-      const subs = r[at.subcontractors].map(s => ({
-        id: s[0], name: data.companies[s[0]][0], tax: data.companies[s[0]][1], date: s[1], categories: s[2]
-      }));
-      const a = {
-        date: r[at.date], cig: r[at.cig], amount: r[at.amount], description: r[at.description],
-        companies, subs, buyer: data.buyers[r[at.buyer]],
-        municipality: place[0], province: place[1], region: place[2],
-        // Roma e Milano: comuni serviti da piu' filiali.
-        branch: place[3], branches: place[3].split(" | "),
-        categories: r[at.categories].map(i => data.categories[i]),
-        projects: r[at.projects].map(i => {
-          const p = data.projects[i];
-          return { cup: p[0], title: p[1], segment: p[2], branch: p[3] };
-        }),
-        notice: r[at.notice], framework: r[at.framework] === 1, otherCups: r[at.other_cups],
-        // Senza categoria SOA il tipo di lavoro e' stimato dall'oggetto.
-        guessed: r[at.deduced_groups],
-        doubtful: r[at.doubtful_amount] === 1
-      };
-      a.heavy = a.categories.some(c => HEAVY.has(c)) || a.guessed.some(g => HEAVY_GROUPS.has(g));
-      a.text = plain([a.cig, a.description, a.buyer, a.municipality, a.province, a.otherCups,
-        ...companies.concat(subs).flatMap(c => [c.name, c.tax]), ...a.projects.flatMap(p => [p.cup, p.title])].join(" "));
-      return a;
+  const isWork = r => r.record_type === "work";
+  const noticeUrl = id => `https://pubblicitalegale.anticorruzione.it/esiti/${encodeURIComponent(id)}`;
+  const mapsUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+  function guess(text) {
+    if (!patterns) return [];
+    const clean = String(text || "").toLowerCase().replace(/segnaletica (?:stradale|orizzontale|verticale)/g, "");
+    return Object.keys(patterns).filter(name => patterns[name].test(clean));
+  }
+
+  /* Tipi di lavoro: dalla categoria SOA se ANAC la indica, altrimenti stimati dal titolo. */
+  function types(r) {
+    if (!r.work_types) {
+      const soa = r.soa || [];
+      r.work_types = soa.length ? Object.keys(GROUPS).filter(g => soa.some(c => GROUPS[g][1].includes(c))) : guess(r.title);
+    }
+    return r.work_types;
+  }
+
+  function matchesType(r, value) {
+    if (!value) return true;
+    if (value === "heavy") return types(r).some(g => HEAVY_GROUPS.has(g));
+    return types(r).includes(value);
+  }
+
+  function segmentOf(soa, groups) {
+    if (soa.length) return SEGMENT[soa[0]] || BUILDINGS;
+    return groups.length ? GROUP_SEGMENT[groups[0]] : "Da classificare";
+  }
+
+  function awardOf(row) {
+    return {
+      cig: row.cig, contractors: row.companies.map(c => c[0]).join(" | "), contractor_tax_codes: row.companies.map(c => c[1] || "n.d.").join(" | "),
+      award_amount_eur: row.doubtful_amount ? "" : row.amount, award_date: row.date, award_result: "AGGIUDICATA", award_source: SOURCE
+    };
+  }
+
+  function enrich(award, row) {
+    award.notice_date = row.date;
+    award.notice_url = noticeUrl(row.notice);
+    award.soa = row.categories;
+    award.framework = row.framework === 1;
+  }
+
+  function addToProject(p, row) {
+    p.awards = Array.isArray(p.awards) ? p.awards : [];
+    let award = p.awards.find(a => a && a.cig === row.cig);
+    if (!award) {
+      award = awardOf(row);
+      p.awards.push(award);
+      p.has_anac = true;
+      p.awards_count = Number(p.awards_count || 0) + 1;
+      p.anac_match_cig_count = Number(p.anac_match_cig_count || 0) + 1;
+      p.anac_enriched_cig_count = Number(p.anac_enriched_cig_count || 0) + 1;
+      if (!["confirmed", "review"].includes(p.anac_level)) {
+        // Un importo ben oltre il valore del progetto fa pensare a un accordo che ne copre altri.
+        const coherent = !row.doubtful_amount && row.amount <= Number(p.project_value || 0) * 1.2;
+        p.anac_level = coherent ? "confirmed" : "review";
+        p.anac_level_label = coherent ? "Aggiudicatario ANAC >=100k" : "ANAC da verificare";
+        p.anac_level_detail = coherent ? "" : "Importo dell'esito superiore al valore del progetto";
+        if (coherent) p.anac_confirmed_awards_count = Number(p.anac_confirmed_awards_count || 0) + 1;
+        else p.anac_review_awards_count = Number(p.anac_review_awards_count || 0) + 1;
+      }
+      if (!p.contractors) p.contractors = award.contractors;
+      if (!p.award_date) { p.award_date = row.date; p.award_result = "AGGIUDICATA"; }
+    }
+    enrich(award, row);
+    p.soa = [...new Set((p.soa || []).concat(row.categories))];
+    if (!p.latest_notice || row.date >= p.latest_notice) {
+      p.latest_notice = row.date;
+      p.latest_amount = row.doubtful_amount ? 0 : row.amount;
+    }
+  }
+
+  function toRecord(row) {
+    const [municipality, province, region, branches] = row.place;
+    const several = branches.includes(" | "), unknown = branches === "DA VERIFICARE";
+    const award = awardOf(row);
+    enrich(award, row);
+    const query = [municipality, province].filter(Boolean).join(", ");
+    return {
+      record_type: "work", title: row.description || "Oggetto non indicato", cup: row.other_cups, cig: row.cig,
+      segment: segmentOf(row.categories, row.deduced_groups), region, province, municipality,
+      branch: unknown ? "NON ASSEGNATA" : several ? "AMBIGUA" : branches, branch_candidates: unknown ? "" : branches,
+      project_value: row.doubtful_amount ? "" : row.amount, doubtful_amount: row.doubtful_amount === 1, client: row.buyer,
+      awards: [award], awards_count: 1, contractors: award.contractors, contractor_tax_codes: award.contractor_tax_codes,
+      award_date: row.date, award_result: "AGGIUDICATA", latest_notice: row.date, has_anac: true,
+      anac_level: row.doubtful_amount ? "review" : "confirmed", anac_level_label: row.doubtful_amount ? "ANAC da verificare" : "Aggiudicatario ANAC >=100k",
+      anac_match_cig_count: 1, anac_enriched_cig_count: 1,
+      anac_confirmed_awards_count: row.doubtful_amount ? 0 : 1, anac_review_awards_count: row.doubtful_amount ? 1 : 0,
+      soa: row.categories, work_types: row.categories.length ? null : row.deduced_groups, source_url: noticeUrl(row.notice),
+      maps_url: query ? mapsUrl(query) : "", maps_query: query,
+      subcontractors: row.subcontractors.map(s => ({ name: s[0][0], tax_code: s[0][1], date: s[1], categories: s[2], source: "ANAC" }))
+    };
+  }
+
+  /* Un solo elenco: i progetti completati dagli esiti, piu' i lavori senza progetto. */
+  function merge(projects, data) {
+    patterns = Object.fromEntries(Object.entries(data.group_patterns).map(([k, v]) => [k, new RegExp(v)]));
+    const byCup = new Map();
+    projects.forEach(p => {
+      const cup = String(p.cup || "").toUpperCase();
+      if (cup) byCup.set(cup, (byCup.get(cup) || []).concat(p));
     });
-  }
-
-  function categoryTest(value) {
-    if (!value) return () => true;
-    if (value === "heavy") return a => a.heavy;
-    if (value === "none") return a => !a.categories.length && !a.guessed.length;
-    const wanted = new Set(GROUPS[value] ? GROUPS[value][1] : [value]);
-    return a => a.categories.some(c => wanted.has(c)) || a.guessed.includes(value);
-  }
-
-  function filter(awards, f) {
-    const words = plain(f.q).split(/\s+/).filter(Boolean);
-    const inCategory = categoryTest(f.category);
-    const min = Number(f.min) || 0, max = Number(f.max) || Infinity;
-    return awards.filter(a =>
-      (!f.branch || a.branches.includes(f.branch)) && (!f.province || a.province === f.province) &&
-      (a.doubtful ? min === 0 && max === Infinity : a.amount >= min && a.amount <= max) &&
-      (!f.from || a.date >= f.from) && (!f.to || a.date <= f.to) &&
-      (!f.link || (f.link === "outside") === !a.projects.length) &&
-      (!f.subs || a.subs.length > 0) && (!f.framework || (f.framework === "yes") === a.framework) &&
-      inCategory(a) && words.every(w => a.text.includes(w)));
-  }
-
-  function sort(awards, key, dir) {
-    const value = {
-      date: a => a.date, amount: a => (a.doubtful ? 0 : a.amount), company: a => a.companies[0].name, buyer: a => a.buyer,
-      place: a => a.municipality, branch: a => a.branch
-    }[key];
-    const sign = dir === "asc" ? 1 : -1;
-    return awards.slice().sort((a, b) => {
-      const x = value(a), y = value(b);
-      const d = typeof x === "number" ? x - y : x.localeCompare(y, "it");
-      return d ? d * sign : b.date.localeCompare(a.date) || b.amount - a.amount;
+    const works = [];
+    data.rows.forEach(values => {
+      const row = Object.fromEntries(data.fields.map((name, i) => [name, values[i]]));
+      row.companies = row.companies.map(i => data.companies[i]);
+      row.subcontractors = row.subcontractors.map(s => [data.companies[s[0]], s[1], s[2]]);
+      row.categories = row.categories.map(i => data.categories[i]);
+      row.place = data.places[row.place];
+      row.buyer = data.buyers[row.buyer];
+      if (row.cups.length) row.cups.forEach(cup => (byCup.get(cup) || []).forEach(p => addToProject(p, row)));
+      else works.push(toRecord(row));
     });
+    // Prima i contratti piu' recenti: sono le imprese che stanno per iniziare.
+    const day = a => a.notice_date || a.award_date || "";
+    projects.forEach(p => { if (p.latest_notice) p.awards.sort((a, b) => day(b).localeCompare(day(a))); });
+    return projects.concat(works);
   }
 
-  const noticeUrl = a => `https://pubblicitalegale.anticorruzione.it/esiti/${encodeURIComponent(a.notice)}`;
+  /* Primo giorno del periodo, contato dall'ultimo esito disponibile. */
+  function since(lastDate, days) {
+    const from = new Date(lastDate + "T12:00:00Z");
+    from.setUTCDate(from.getUTCDate() - Number(days) + 1);
+    return from.toISOString().slice(0, 10);
+  }
 
-  /* Una riga per impresa e lavoro: la P.IVA e' la chiave per il CRM. */
-  function csv(awards) {
+  function tagsHtml(r, escape) {
+    const tags = [];
+    if (isWork(r)) tags.push('<span class="tag tag-work" title="Lavoro aggiudicato senza un progetto OpenCUP nel radar">Senza progetto OpenCUP</span>');
+    if (r.doubtful_amount) tags.push('<span class="tag tag-check">Importo da verificare</span>');
+    if ((r.awards || []).some(a => a && a.framework)) tags.push('<span class="tag tag-framework" title="L\'importo è un massimale: i lavori partono con i contratti attuativi">Accordo quadro</span>');
+    (r.soa || []).forEach(c => tags.push(`<span class="tag tag-soa" title="${escape(SOA[c] || "")}">${escape(c)}</span>`));
+    return tags.join("");
+  }
+
+  /* Una riga per impresa e contratto: la P.IVA e' la chiave per il CRM. */
+  function companiesCsv(records, from) {
     const cell = v => {
       let t = String(v ?? "").replace(/\s+/g, " ").trim();
       if (/^[=+@-]/.test(t)) t = "'" + t;
       return `"${t.replace(/"/g, '""')}"`;
     };
-    const head = ["P.IVA/CF", "Impresa", "Ruolo", "Filiale", "Comune", "Provincia", "Regione", "Data esito", "Importo lavoro EUR",
-      "Accordo quadro", "Imprese aggiudicatarie", "Categorie SOA", "Tipo stimato dall'oggetto", "Lavoro", "Committente", "CIG", "CUP", "Progetto nel radar",
-      "Data autorizzazione subappalto", "Categorie subappalto", "Link esito"];
+    const head = ["P.IVA/CF", "Impresa", "Ruolo", "Filiale", "Regione", "Provincia", "Comune", "Segmento", "Data", "Importo contratto EUR",
+      "Accordo quadro", "Categorie SOA", "Tipo di lavoro", "Lavoro", "Committente", "CIG", "CUP", "Progetto OpenCUP", "Link"];
     const lines = [head.map(cell).join(";")];
-    awards.forEach(a => {
-      const row = (c, role, day, cats) => lines.push([
-        c.tax, c.name, role, a.branch, a.municipality, a.province, a.region, a.date, a.doubtful ? "" : a.amount, a.framework ? "Sì" : "No",
-        a.companies.length, a.categories.join(" | "), a.guessed.map(g => GROUPS[g][0]).join(" | "), a.description, a.buyer, a.cig,
-        a.projects.map(p => p.cup).join(" | ") || a.otherCups, a.projects.length ? "Sì" : "No", day, cats, noticeUrl(a)
+    records.forEach(r => {
+      const branch = r.branch === "AMBIGUA" ? r.branch_candidates : r.branch;
+      const add = (tax, name, role, day, amount, framework, soa, cig, link) => lines.push([
+        tax === "n.d." ? "" : tax, name, role, branch, r.region, r.province, r.municipality, r.segment, day, amount, framework ? "Sì" : "",
+        soa.join(" | "), types(r).map(g => GROUPS[g][0]).join(" | "), r.title, r.client, cig, r.cup, isWork(r) ? "No" : "Sì", link
       ].map(cell).join(";"));
-      a.companies.forEach(c => row(c, "Aggiudicatario", "", ""));
-      a.subs.forEach(s => row(s, "Subappaltatore", s.date, s.categories));
+      (r.awards || []).forEach(a => {
+        const day = a.notice_date || a.award_date || "";
+        if (!a.contractors || (from && day < from)) return;
+        const names = a.contractors.split(" | "), taxes = String(a.contractor_tax_codes || "").split(" | "), seen = new Set();
+        names.forEach((name, i) => {
+          const id = taxes[i] && taxes[i] !== "n.d." ? taxes[i] : name;
+          if (seen.has(id)) return;
+          seen.add(id);
+          const amount = Math.round(Number(a.award_amount_eur) || 0) || "";
+          add(taxes[i] || "", name, "Aggiudicatario", day, amount, a.framework, a.soa || [], a.cig, a.notice_url || r.source_url || "");
+        });
+      });
+      (r.subcontractors || []).forEach(s => {
+        if (from && (s.date || "") < from) return;
+        add(s.tax_code, s.name, "Subappaltatore", s.date, "", false, s.categories || [], s.cig || (isWork(r) ? r.cig : ""), r.source_url || "");
+      });
     });
     return lines.join("\r\n");
   }
 
-  const api = { SOA, GROUPS, HEAVY, HEAVY_GROUPS, decode, filter, sort, csv, noticeUrl, plain };
-  if (typeof module !== "undefined") module.exports = api;
-  root.Awards = api;
+  const api = { SOA, GROUPS, HEAVY_GROUPS, merge, types, matchesType, isWork, since, tagsHtml, companiesCsv, guess };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Awards = api;
 })(typeof window === "undefined" ? globalThis : window);

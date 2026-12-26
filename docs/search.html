@@ -446,6 +446,14 @@
     box-shadow: 0 0 0 2px rgba(15, 23, 42, .04);
   }
 
+.filter-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; grid-column: span 2; }
+  .filter-actions button.export-btn { margin-left: 0; }
+
+  .tag-work { color: #7c2d12; background: #ffedd5; border-color: #fb923c; }
+  .tag-check { color: #991b1b; background: #fee2e2; border-color: #f87171; }
+  .tag-framework { color: #3730a3; background: #e0e7ff; border-color: #a5b4fc; }
+  .tag-soa { color: #374151; background: #f3f4f6; border-color: #d1d5db; }
+
   .tag-anac {
     color: #065f46;
     background: #d1fae5;
@@ -649,7 +657,7 @@
 
     .branch-dashboard-kpis {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -855,7 +863,26 @@
 
 .map-link:hover {
   transform: translateY(-1px);
-}</style>
+}
+  @media (max-width: 760px) {
+    main { padding-left: 12px; padding-right: 12px; }
+    .table-wrap { background: none; border: 0; box-shadow: none; overflow: visible; }
+    .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: auto !important; min-width: 0 !important; max-width: none !important; }
+    .table-wrap thead { display: none; }
+    .table-wrap tbody tr { background: #fff; border: 1px solid #d7dde5; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .table-wrap td { border: 0; padding: 4px 0; font-size: 14px; line-height: 1.4; text-align: left; }
+    .table-wrap td small { font-size: 12px; }
+    .table-wrap td:nth-child(3), .table-wrap td:nth-child(4) { display: none; }
+    .table-wrap td:nth-child(2)::before { content: "Filiale: "; color: #64748b; font-size: 12px; }
+    .table-wrap td:nth-child(5)::before { content: "Provincia: "; color: #64748b; font-size: 12px; }
+    .table-wrap td:nth-child(6)::before { content: "Comune: "; color: #64748b; font-size: 12px; }
+    .table-wrap td:nth-child(7)::before { content: "Valore: "; color: #64748b; font-size: 12px; }
+    .table-wrap td:nth-child(8)::before { content: "Committente: "; color: #64748b; font-size: 12px; }
+    .table-wrap td:nth-child(9)::before { content: "Aggiudicatario: "; color: #64748b; font-size: 12px; }
+    .branch-dashboard-kpis { grid-template-columns: 1fr 1fr; }
+    .branch-dashboard-panels { grid-template-columns: 1fr; }
+  }
+</style>
 <script id="salerno-url-normalizer">
 (function () {
   const url = new URL(window.location.href);
@@ -876,7 +903,6 @@
     <div class="site-nav-links">
       <a href="index.html">Home</a>
       <a href="search.html">Ricerca</a>
-      <a href="awards.html">Lavori aggiudicati</a>
       <a href="branches.html">Filiali</a>
       <a href="updates.html">Aggiornamenti</a>
         <a href="data_quality.html">Qualità dati</a>
@@ -903,6 +929,27 @@
         <option value="subs">Con subappaltatori</option>
         <option value="subs_recent">Subappalti autorizzati negli ultimi 6 mesi</option>
       </select></div>
+      <div><label>Tipo di lavoro</label><select id="workType">
+        <option value="">Tutti</option>
+        <option value="heavy">Lavori da mezzi pesanti</option>
+        <option value="earth">Movimento terra, fondazioni, demolizioni</option>
+        <option value="roads">Strade, ponti, gallerie, ferrovie</option>
+        <option value="water">Reti, acquedotti, opere idrauliche</option>
+        <option value="waste">Bonifiche e smaltimento</option>
+        <option value="energy">Energia</option>
+        <option value="buildings">Edifici e restauro</option>
+      </select></div>
+      <div><label>Aggiudicati di recente</label><select id="recent">
+        <option value="">Tutti</option>
+        <option value="7">Ultimi 7 giorni</option>
+        <option value="30">Ultimi 30 giorni</option>
+        <option value="90">Ultimi 90 giorni</option>
+      </select></div>
+      <div><label>Origine</label><select id="origin">
+        <option value="">Tutto</option>
+        <option value="project">Progetti OpenCUP</option>
+        <option value="work">Lavori ANAC senza progetto</option>
+      </select></div>
       <div><label>Livello ANAC</label><select id="anacLevelFilter">
         <option value="">Tutti</option>
         <option value="none">Nessun match ANAC</option>
@@ -922,7 +969,7 @@
       <div><label>Data aggiud. da</label><input id="dateFrom" type="date"></div>
       <div><label>Data aggiud. a</label><input id="dateTo" type="date"></div>
       <div><label>Testo libero</label><input id="q" placeholder="progetto, committente, impresa, P.IVA, CUP, CIG"></div>
-      <div><label>&nbsp;</label><button onclick="resetFilters()">Reset</button><button class="export-btn" onclick="exportFilteredCsv()">Export CSV</button></div>
+      <div class="filter-actions"><button onclick="resetFilters()">Reset</button><button class="export-btn" onclick="exportFilteredCsv()">Export CSV</button><button class="export-btn" id="companiesExport" type="button" title="Una riga per impresa, con la P.IVA nella prima colonna">Imprese per CRM</button></div>
     </section>
 
     <section class="meta">
@@ -956,6 +1003,7 @@
 
 <script src="shard_codec.js"></script>
 <script src="subcontractors.js"></script>
+<script src="awards.js"></script>
 <script>
 let records = [];
 let branchTerritory = {};
@@ -966,6 +1014,7 @@ let sortKey = "project_value";
 let sortDir = "desc";
 let anacAddedCups = new Set();
 let anacAddedCigs = new Set();
+let lastNoticeDate = "";
 
 const els = {
   branch: document.getElementById("branch"),
@@ -976,6 +1025,9 @@ const els = {
   contractorFilter: document.getElementById("contractorFilter"),
   changeFilter: document.getElementById("changeFilter"),
   anacLevelFilter: document.getElementById("anacLevelFilter"),
+  workType: document.getElementById("workType"),
+  recent: document.getElementById("recent"),
+  origin: document.getElementById("origin"),
   valueMin: document.getElementById("valueMin"),
   valueMax: document.getElementById("valueMax"),
   dateFrom: document.getElementById("dateFrom"),
@@ -1251,6 +1303,10 @@ function updateDependentFilters() {
   fillSelect(els.municipality, optionList(municipalitySource.map(r => r.municipality)), "Tutti");
 }
 
+function recentStart() {
+  return els.recent.value && lastNoticeDate ? Awards.since(lastNoticeDate, els.recent.value) : "";
+}
+
 function applyFilters() {
   currentPage = 1;
   const branch = els.branch.value;
@@ -1261,6 +1317,9 @@ function applyFilters() {
   const contractorFilter = els.contractorFilter ? els.contractorFilter.value : "";
   const changeFilter = els.changeFilter ? els.changeFilter.value : "";
   const anacLevelFilter = els.anacLevelFilter ? els.anacLevelFilter.value : "";
+  const workType = els.workType.value;
+  const recentFrom = recentStart();
+  const origin = els.origin.value;
   const valueMin = Number(els.valueMin.value || 0);
   const valueMax = Number(els.valueMax.value || 0);
   const dateFrom = els.dateFrom.value;
@@ -1273,6 +1332,9 @@ function applyFilters() {
     if (province && !sameFilterValue(r.province, province)) return false;
     if (municipality && !sameFilterValue(r.municipality, municipality)) return false;
     if (segment && !sameFilterValue(r.segment, segment)) return false;
+    if (origin && (origin === "work") !== Awards.isWork(r)) return false;
+    if (recentFrom && !(r.latest_notice >= recentFrom)) return false;
+    if (workType && !Awards.matchesType(r, workType)) return false;
     if (contractorFilter === "with" && !hasAnacContractor(r)) return false;
     if (contractorFilter === "without" && hasAnacContractor(r)) return false;
     if (contractorFilter === "subs" && !Subcontractors.list(r).length) return false;
@@ -1509,7 +1571,7 @@ function extractCupYear(record) {
 }
 
 function timelineSortTimestamp(record) {
-  const awardDate = String(record.award_date || "").trim();
+  const awardDate = String(record.latest_notice || record.award_date || "").trim();
 
   if (/^\d{4}-\d{2}-\d{2}$/.test(awardDate)) {
     const ts = Date.parse(awardDate + "T00:00:00Z");
@@ -1737,8 +1799,11 @@ function awardFactsHtml(award) {
     award.cig ? "CIG " + award.cig : "",
     award.award_source ? "Fonte: " + award.award_source : ""
   ].filter(Boolean).join(" · ");
+  const link = award.notice_url
+    ? ` <a href="${escapeAttr(award.notice_url)}" target="_blank" rel="noopener">Esito</a>`
+    : "";
 
-  return facts ? `<small>${escapeHtml(facts)}</small>` : "";
+  return facts || link ? `<small>${escapeHtml(facts)}${link}</small>` : "";
 }
 
 function contractorItemHtml(item) {
@@ -1959,7 +2024,8 @@ function render() {
   const startIndex = totalFiltered ? startOffset + 1 : 0;
   const endIndex = Math.min(startOffset + rows.length, totalFiltered);
 
-  els.total.textContent = "Record totali: " + records.length;
+  const works = records.filter(Awards.isWork).length;
+  els.total.textContent = `Progetti OpenCUP: ${formatItalianInteger(records.length - works)} | Lavori ANAC senza progetto: ${formatItalianInteger(works)}`;
   els.shown.textContent = "Risultati filtrati: " + filtered.length + " - pagina " + currentPage + "/" + totalPages + " - mostrati: " + rows.length;
   updateAnacCoverageBadge();
 
@@ -1967,9 +2033,10 @@ function render() {
     <tr>
       <td>
         <strong>${escapeHtml(r.title)}</strong>
-        <small>CUP: ${escapeHtml(r.cup)} ${r.cig ? "- CIG: " + escapeHtml(r.cig) : ""}</small>
+        <small>CUP: ${escapeHtml(r.cup || "non trovato")} ${r.cig ? "- CIG: " + escapeHtml(r.cig) : ""}</small>
         ${r.has_anac ? '<span class="tag tag-anac">ANAC</span>' : '<span class="tag tag-open">OpenCUP</span>'}
         ${anacLevelBadgeHtml(r)}
+        ${Awards.tagsHtml(r, escapeAttr)}
         ${changeBadgesHtml(r)}
       </td>
       <td>${branchDisplayHtml(r)}</td>
@@ -1984,6 +2051,7 @@ function render() {
         <strong>${r.has_anac ? "Aggiudicazione:" : "CUP:"}</strong><br>
         ${escapeHtml(r.award_date || r.cup_year || "")}<br>
         <span>${escapeHtml(r.award_result || (r.has_anac ? "" : "Nessun match ANAC"))}</span>
+        ${r.latest_notice && !Awards.isWork(r) ? `<br><small>Ultimo contratto: ${escapeHtml(r.latest_notice)}${r.latest_amount ? "<br>" + formatEuro(r.latest_amount) : ""}</small>` : ""}
       </td>
       <td><div class="source-links">${r.source_url ? `<a href="${escapeAttr(r.source_url)}" target="_blank" rel="noopener">Fonte</a>` : ""}${mapsLinkHtml(r)}</div></td>
     </tr>
@@ -1993,6 +2061,24 @@ function render() {
   updateSortHeaders();
 }
 
+
+function sortByLatest() {
+  sortKey = "timeline";
+  sortDir = "desc";
+}
+
+function exportCompanies() {
+  if (!filtered.length) {
+    alert("Nessun record da esportare.");
+    return;
+  }
+  const blob = new Blob(["\ufeff" + Awards.companiesCsv(prSortedFiltered(), recentStart())], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `imprese_${safeBranchSlug(els.branch.value) || "filiale"}_${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
 
 function setSelectIfPresent(select, value) {
   if (!value) return;
@@ -2023,6 +2109,10 @@ function applyUrlParams() {
   const dateFrom = params.get("dateFrom");
   const dateTo = params.get("dateTo");
   const q = params.get("q");
+  setSelectIfPresent(els.workType, params.get("type"));
+  setSelectIfPresent(els.recent, params.get("recent"));
+  setSelectIfPresent(els.origin, params.get("origin"));
+  if (els.recent.value) sortByLatest();
 
   // Ordine importante:
   // branch -> aggiorna territori
@@ -2058,6 +2148,9 @@ function resetFilters() {
   if (els.changeFilter) els.changeFilter.value = "";
   const anacLevelSelect = document.getElementById("anacLevelFilter");
   if (anacLevelSelect) anacLevelSelect.value = "";
+  els.workType.value = "";
+  els.recent.value = "";
+  els.origin.value = "";
   els.valueMin.value = "";
   els.valueMax.value = "";
   els.dateFrom.value = "";
@@ -2093,6 +2186,13 @@ els.segment.addEventListener("change", applyFilters);
 if (els.contractorFilter) els.contractorFilter.addEventListener("change", applyFilters);
 if (els.changeFilter) els.changeFilter.addEventListener("change", applyFilters);
 if (els.anacLevelFilter) els.anacLevelFilter.addEventListener("change", applyFilters);
+els.workType.addEventListener("change", applyFilters);
+els.origin.addEventListener("change", applyFilters);
+els.recent.addEventListener("change", () => {
+  if (els.recent.value) sortByLatest();
+  applyFilters();
+});
+document.getElementById("companiesExport").addEventListener("click", exportCompanies);
 els.valueMin.addEventListener("input", applyFilters);
 els.valueMax.addEventListener("input", applyFilters);
 els.dateFrom.addEventListener("input", applyFilters);
@@ -2267,6 +2367,21 @@ async function loadShardFiles(entry) {
 }
 
 
+/* Gli esiti ANAC completano l'elenco: se mancano, restano comunque i progetti. */
+async function mergeAwards(projects, entry) {
+  try {
+    const response = await fetch(`data/awards/${encodeURIComponent(entry.slug)}.json`, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const merged = Awards.merge(projects, data);
+    lastNoticeDate = data.last_date;
+    return merged;
+  } catch (err) {
+    console.warn("Esiti ANAC non disponibili:", err);
+    return projects;
+  }
+}
+
 function loadSearchData() {
   const params = new URLSearchParams(window.location.search);
   const branchParam = params.get("branch");
@@ -2296,7 +2411,7 @@ function loadSearchData() {
     currentShardEntry = entry;
     indexOnlyMode = false;
 
-    return loadShardFiles(entry).then(projects => {
+    return loadShardFiles(entry).then(rows => mergeAwards(rows, entry)).then(projects => {
       applyAnacAddedMarkers(projects);
 
       records = projects;
@@ -2621,7 +2736,11 @@ const searchDataReady = loadSearchData().catch(err => {
       "Link fonte",
       "Subappaltatori",
       "P.IVA/CF subappaltatori",
-      "Numero subappaltatori"
+      "Numero subappaltatori",
+      "Origine",
+      "Tipo di lavoro",
+      "Categorie SOA",
+      "Data ultimo esito"
     ];
 
     const lines = [];
@@ -2659,7 +2778,11 @@ const searchDataReady = loadSearchData().catch(err => {
         record.source_url || record.url,
         Subcontractors.exportText(record, "name"),
         Subcontractors.exportText(record, "tax_code"),
-        Subcontractors.list(record).length || ""
+        Subcontractors.list(record).length || "",
+        Awards.isWork(record) ? "Lavoro ANAC senza progetto" : "Progetto OpenCUP",
+        Awards.types(record).map(type => Awards.GROUPS[type][0]).join(" | "),
+        (record.soa || []).join(" | "),
+        record.latest_notice
       ];
 
       lines.push(line.map(csvCell).join(";"));
@@ -2910,6 +3033,8 @@ const searchDataReady = loadSearchData().catch(err => {
           return;
         }
 
+        const works = rows.filter(Awards.isWork);
+        rows = rows.filter(row => !Awards.isWork(row));
         const total = rows.length;
         const totalValue = rows.reduce((sum, row) => sum + parseProjectValue(row), 0);
         const avgValue = total ? totalValue / total : 0;
@@ -2931,7 +3056,7 @@ const searchDataReady = loadSearchData().catch(err => {
             <div>
               <h1 class="branch-dashboard-title">Dashboard filiale · ${branchName}</h1>
               <p class="branch-dashboard-subtitle">
-                Vista locale dei progetti OpenCUP arricchiti con dati ANAC.
+                Progetti OpenCUP e lavori aggiudicati ANAC in un unico elenco. Percentuali e valori sono sui progetti.
                 Territorio prevalente: ${region} · ${province}.
               </p>
             </div>
@@ -2941,7 +3066,13 @@ const searchDataReady = loadSearchData().catch(err => {
             <div class="branch-dashboard-kpi">
               <div class="label">Progetti</div>
               <div class="value">${fmtInt(total)}</div>
-              <div class="note">record nello shard filiale</div>
+              <div class="note">da OpenCUP</div>
+            </div>
+
+            <div class="branch-dashboard-kpi">
+              <div class="label">Lavori senza progetto</div>
+              <div class="value">${fmtInt(works.length)}</div>
+              <div class="note">vinti nel 2026, da ANAC</div>
             </div>
 
             <div class="branch-dashboard-kpi">
